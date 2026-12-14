@@ -1,140 +1,314 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SkillUp — Protótipo UX/UI de Nicolas Barbosa</title>
-<meta name="description" content="Protótipo interativo de alta fidelidade do SkillUp, app de idiomas e habilidades com metas diárias, desafios e conquistas.">
+<meta name="description" content="Protótipo interativo do SkillUp, app de idiomas e habilidades. Projeto conceitual de estudo em UX/UI por Nicolas Barbosa.">
 <style>
-:root{--green:#22c55e;--dark:#0f2040;--blue:#2563eb;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(800px 500px at 12% 0,#bbf7d0,transparent 60%),radial-gradient(800px 500px at 92% 100%,#bfdbfe,transparent 55%),#f0fdf4;color:var(--ink)}
-.layout{max-width:1180px;margin:0 auto;padding:36px 22px 60px;display:grid;grid-template-columns:1fr 400px;gap:48px;align-items:start}
-.intro{padding-top:36px}.eyebrow{color:#15803d;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
-h1{font-size:clamp(42px,6vw,68px);line-height:.98;letter-spacing:-.04em;margin:16px 0}h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,var(--green),var(--blue));-webkit-background-clip:text;background-clip:text}
-.intro p{color:#475569;font-size:18px;line-height:1.65;max-width:560px}.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px}
-.screens{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px}.screens button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;font:inherit;font-weight:700;cursor:pointer}.screens button:hover,.screens button.on{border-color:var(--green);color:#15803d}
-.back{display:inline-block;margin-top:26px;font-weight:800;color:var(--blue)}
-.phone{width:390px;max-width:100%;height:800px;background:#f8fafc;border:12px solid #0f172a;border-radius:48px;overflow:hidden;position:relative;box-shadow:0 40px 90px rgba(15,32,64,.35);margin:0 auto}
-.screen{position:absolute;inset:0;padding:26px 22px 96px;overflow-y:auto;display:none;background:#f8fafc}.screen.on{display:block}
-.status{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:22px}
-.logo{font-size:34px;font-weight:900;letter-spacing:-.04em}.logo span{color:var(--green)}.mark{width:76px;height:76px;border-radius:24px;background:linear-gradient(135deg,var(--green),var(--blue));display:grid;place-items:center;color:#fff;font-size:36px;font-weight:900;margin-bottom:22px}
-.splash{background:linear-gradient(160deg,#0f2040,#14532d);color:#fff}.splash p{color:#bbf7d0;line-height:1.6;font-size:18px}
-h2{font-size:28px;letter-spacing:-.03em;margin:8px 0}h3{margin:22px 0 12px}.muted{color:var(--muted);line-height:1.55}.small{font-size:13px;color:var(--muted)}
-.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(90deg,var(--green),#16a34a);color:#fff;margin-top:14px;box-shadow:0 8px 0 #15803d}.btn:active{transform:translateY(4px);box-shadow:0 4px 0 #15803d}.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}.btn.blue{background:var(--dark);box-shadow:0 8px 0 #020617}
-input{width:100%;padding:15px 16px;border:2px solid var(--line);border-radius:16px;font:inherit;background:#fff;margin:8px 0 14px}label{font-weight:700;font-size:14px}
-.top{display:flex;justify-content:space-between;align-items:center}.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--blue));color:#fff;display:grid;place-items:center;font-weight:900}
-.goal{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:20px;padding:17px;font:inherit;font-weight:800;cursor:pointer;margin:10px 0}.goal .ic{font-size:28px}.goal.on{border-color:var(--green);background:#f0fdf4}.goal small{display:block;color:var(--muted);font-weight:600;margin-top:3px}
-.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;margin:14px 0}.dark{background:var(--dark);color:#fff;border:0}.dark .small{color:#93c5fd}
-.bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#4ade80);border-radius:99px;transition:width .4s}
-.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.streak{font-size:44px;font-weight:900}
-.path{display:grid;justify-items:center;gap:14px;margin:20px 0}.node{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#e2e8f0;color:#94a3b8;border:0;cursor:pointer;box-shadow:0 7px 0 #cbd5e1}.node.done{background:var(--green);color:#fff;box-shadow:0 7px 0 #15803d}.node.now{background:var(--blue);color:#fff;box-shadow:0 7px 0 #1e3a8a;outline:6px solid #dbeafe}.node:nth-child(2){transform:translateX(52px)}.node:nth-child(3){transform:translateX(-20px)}.node:nth-child(4){transform:translateX(58px)}.node:nth-child(5){transform:translateX(-44px)}
-.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:17px;font:inherit;font-weight:800;cursor:pointer;margin:10px 0}.opt.right{border-color:var(--green);background:#f0fdf4;color:#15803d}.opt.wrong{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
-.feedback{border-radius:18px;padding:16px;font-weight:800;display:none;margin-top:14px}.feedback.on{display:block}.feedback.ok{background:#dcfce7;color:#166534}.feedback.no{background:#fee2e2;color:#991b1b}
-.medal{text-align:center}.medal .ic{font-size:44px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center}.cal div{padding:11px 0;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px}.cal .done{background:var(--green);color:#fff;border-color:var(--green)}.cal .today{outline:3px solid var(--blue)}.cal .head{background:none;border:0;color:var(--muted);font-size:12px}
-.nav{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(15,32,64,.97);border-radius:26px;display:flex;justify-content:space-around;padding:12px 6px;z-index:5}.nav button{background:none;border:0;color:#93c5fd;font:inherit;font-size:11px;font-weight:800;cursor:pointer;display:grid;gap:3px;place-items:center}.nav button span{font-size:20px}.nav button.on{color:#fff}
-.toast{position:absolute;left:22px;right:22px;bottom:104px;background:#0f172a;color:#fff;border-radius:16px;padding:15px;font-weight:700;display:none;z-index:6}.toast.on{display:block}
-.switch{width:54px;height:30px;border-radius:99px;background:var(--green);position:relative;flex:0 0 auto}.switch:after{content:'';position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.intro{padding-top:6px}.phone{height:760px}}
-</style></head><body>
-<div class="layout"><div class="intro"><div class="eyebrow">Protótipo interativo · UX/UI</div>
-<h1>Skill<em>Up</em></h1>
-<p>Aplicativo de idiomas e habilidades pessoais com pequenas atividades diárias, desafios, metas personalizadas, pontos e conquistas. Protótipo de alta fidelidade com 12 telas clicáveis — projeto conceitual de estudo de Nicolas Barbosa.</p>
-<div class="chips"><span class="chip">Verde · Azul escuro · Branco</span><span class="chip">12 telas</span><span class="chip">Metas diárias</span><span class="chip">Gamificação</span></div>
-<div class="screens" id="screenList"></div><a class="back" href="index.html">← Voltar ao portfólio</a></div>
+:root{--ink:#14232e;--muted:#7b8791;--line:#e7efe9;--green:#159a4c;--mint:#eafaf0;--bg:#f2fbf5;--gold:#e8a812;--blue:#4a86a8;--orange:#e8762d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.layout{max-width:1120px;margin:auto;padding:44px 24px 64px;display:grid;grid-template-columns:1fr 392px;gap:56px;align-items:start}
+.eyebrow{color:var(--green);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(40px,5.5vw,62px);line-height:1.02;letter-spacing:-.035em;margin:16px 0}
+.intro p{color:#66727c;font-size:17px;line-height:1.65;max-width:540px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:650;font-size:13px}
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:540px}
+.screens button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:14px;font-weight:650;cursor:pointer;color:var(--ink)}
+.screens button:hover,.screens button.on{border-color:var(--green);color:var(--green)}
+.back{display:inline-block;margin-top:24px;font-weight:750;color:var(--green);text-decoration:none}
+.note{font-size:13px;color:var(--muted)}
+.phone{width:392px;max-width:100%;height:812px;background:#fff;border:1px solid #dcebe1;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 34px 80px rgba(20,80,45,.15);margin:auto}
+.screen{position:absolute;inset:0;padding:24px 22px 104px;overflow-y:auto;display:none;background:#fff;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}.screen.on{display:block}
+.status{display:flex;justify-content:space-between;font-size:12px;font-weight:750;margin-bottom:20px}
+h2{font-size:22px;letter-spacing:-.025em;margin:6px 0}h3{font-size:15px;margin:20px 0 10px}
+.muted{color:var(--muted);line-height:1.55;font-size:13.5px}.small{font-size:12px;color:var(--muted);line-height:1.5}
+.btn{display:block;width:100%;border:0;border-radius:13px;padding:14px;background:var(--green);color:#fff;font:inherit;font-size:14px;font-weight:750;cursor:pointer;text-align:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margin-top:10px}
+.hero{background:var(--mint);border-radius:22px;padding:42px 24px;text-align:center;margin:26px 0 22px}
+.mark{width:78px;height:78px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:850;margin:0 auto 18px}
+.logo{font-size:27px;font-weight:850;letter-spacing:-.03em}.tagline{color:var(--green);font-size:10.5px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;margin-top:7px}
+label{font-size:12px;font-weight:750;display:block;margin:18px 0 7px}
+input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
+input:focus{border-color:var(--green)}
+.forgot{text-align:right;color:var(--green);font-size:12.5px;font-weight:700;margin:12px 0 18px}
+.head{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--mint);border:1px solid #a9dfc0;color:var(--green);display:grid;place-items:center;font-weight:850}
+.head .name{color:var(--green);font-weight:800;font-size:15px;line-height:1.15}
+.head .sub{color:var(--muted);font-size:11.5px}
+.iconbtn{margin-left:auto;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;color:var(--muted)}
+.goal{background:var(--mint);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center}
+.goal h3{margin:0 0 6px;font-size:16px}
+.streak{width:62px;height:62px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:850;flex:none}
+.pillbtn{border:1px solid #a9dfc0;color:var(--green);background:transparent;border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;font-weight:750;cursor:pointer;margin-top:10px}
+.section{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;margin:24px 0 11px}
+.section:before{content:"◎";color:var(--green);font-size:15px}
+.section span{margin-left:auto;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:600}
+.card{border:1px solid var(--line);border-radius:18px;padding:6px 16px;background:#fff}
+.row{display:flex;gap:13px;align-items:center;padding:14px 0;border-bottom:1px solid #f0f5f1;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:var(--ink)}
+.row:last-child{border-bottom:0}
+.time{border:1px solid var(--line);border-radius:10px;padding:8px 7px;font-size:11.5px;font-weight:800;min-width:47px;text-align:center}
+.bar{width:3px;align-self:stretch;border-radius:3px;background:var(--blue)}
+.bar.g{background:var(--green)}.bar.o{background:var(--orange)}
+.row b{font-size:13.5px;display:block}.row .small{margin-top:2px}.chev{margin-left:auto;color:#b7bec5}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin:16px 0}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 4px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--green);color:#fff}
+.opt{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:11px;font:inherit;color:var(--ink);cursor:pointer}
+.opt b{font-size:14px;display:block}.opt .small{margin-top:2px}
+.radio{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--green);display:grid;place-items:center;color:var(--green);font-size:13px;flex:none}
+.opt.sel{background:var(--mint);border-color:var(--green)}
+.lang{border:1px solid var(--line);border-left:3px solid var(--green);border-radius:15px;padding:15px 16px;margin-bottom:11px;cursor:pointer;background:#fff;width:100%;text-align:left;font:inherit;color:var(--ink)}
+.lang.b{border-left-color:var(--blue)}.lang.o{border-left-color:var(--orange)}.lang.n{border-left-color:var(--ink)}
+.lang b{font-size:14px}.lang .go{color:var(--green);font-weight:800;font-size:12.5px;float:right}
+.progress{height:6px;background:#eef3ef;border-radius:99px;overflow:hidden;margin:9px 0 4px;clear:both}
+.progress i{display:block;height:100%;background:var(--green);border-radius:99px}
+.path{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0 20px}
+.node{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-weight:850;font-size:18px;background:#e3e8e5;color:#fff;border:0;cursor:pointer;font-family:inherit}
+.node.done{background:var(--green)}.node.now{background:var(--ink)}
+.nodewrap{text-align:center}.nodewrap b{font-size:12.5px;display:block;margin-top:7px}.nodewrap .small{font-size:11px}
+.nodewrap:nth-child(odd){transform:translateX(-52px)}.nodewrap:nth-child(even){transform:translateX(52px)}
+.vocab{border:1px solid var(--line);border-radius:18px;padding:20px}
+.vocab .k{color:var(--green);font-size:10.5px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.vocab h2{font-size:24px;margin:10px 0}
+.listen{border:0;background:var(--mint);color:var(--green);border-radius:10px;padding:9px 13px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;margin-top:14px}
+.example{border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:9px}
+.example b{font-size:13.5px;display:block}
+.hearts{color:#e23b3b;letter-spacing:3px;font-size:13px}
+.feedback{border-radius:14px;padding:14px 16px;font-size:13.5px;font-weight:700;margin:14px 0;display:none}
+.feedback.ok{display:block;background:var(--mint);color:#0d6e36}
+.feedback.err{display:block;background:#fdecec;color:#a11}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:14px;padding:13px 6px;text-align:center}
+.stat b{font-size:16px;display:block;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+.medals{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.medal{border:1px solid var(--line);border-radius:16px;padding:16px}
+.medal .ic{width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:16px;margin-bottom:11px}
+.medal b{font-size:13px;display:block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
+.cal span{font-size:11px;color:var(--muted);font-weight:700;padding:4px 0}
+.cal i{font-style:normal;font-size:12px;font-weight:700;width:34px;height:34px;margin:auto;display:grid;place-items:center;border-radius:50%}
+.cal i.done{background:var(--green);color:#fff}
+.menu button{display:flex;width:100%;justify-content:space-between;border:1px solid var(--line);background:#fff;border-radius:13px;padding:15px 16px;margin-bottom:9px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.nav{position:absolute;left:14px;right:14px;bottom:16px;background:var(--ink);border-radius:26px;padding:7px;display:flex;z-index:5;box-shadow:0 14px 34px rgba(20,25,23,.3)}
+.nav button{flex:1;border:0;background:transparent;color:#b8b2aa;border-radius:20px;padding:7px 2px 6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button svg{width:20px;height:20px;display:block}
+.nav button span{font-size:10.5px;font-weight:650;letter-spacing:.01em;line-height:1}
+.nav button.on{background:var(--green);color:#fff}
+.bubble{display:inline-block;padding:9px 15px;border-radius:18px 18px 18px 5px;font-weight:750;font-size:14px;margin:0 6px 10px 0}
+.b1{background:var(--green);color:#fff}.b2{background:var(--mint);color:var(--green)}.b3{background:#fff;border:1px solid var(--line);color:var(--ink)}.b4{background:var(--ink);color:#fff;border-radius:18px 18px 5px 18px}
+.langchips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.langchips span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700}
+.toast{position:absolute;left:22px;right:22px;bottom:84px;background:var(--ink);color:#fff;border-radius:13px;padding:13px 16px;font-size:13px;font-weight:650;text-align:center;opacity:0;pointer-events:none;transition:.25s;z-index:6}
+.toast.show{opacity:1}
+@media(max-width:860px){.layout{grid-template-columns:1fr;padding-top:28px}.intro{order:2}.phone{height:min(812px,calc(100vh - 40px))}}
+</style></head>
+<body><main class="layout">
+<section class="intro">
+<div class="eyebrow">SkillUp · UX/UI Mobile</div>
+<h1>Um pouco todo dia,<br>todo dia.</h1>
+<p>Idiomas e habilidades em lições curtas, com meta diária, sequência de estudos, trilha em etapas e conquistas visíveis. Navegue pelas 12 telas clicáveis no aparelho ao lado.</p>
+<div class="chips"><span class="chip">12 telas</span><span class="chip">Mobile</span><span class="chip">Projeto conceitual de estudo</span></div>
+<div class="screens" id="screenList"></div>
+<a class="back" href="index.html">← Voltar ao portfólio</a>
+<p class="note">Projeto conceitual de estudo em UX/UI, sem cliente e sem métricas reais. Conteúdo fictício.</p>
+</section>
 
-<div class="phone">
-<section class="screen splash on" data-name="Splash"><div class="status"><span>9:41</span><span>●●●</span></div><div style="margin-top:96px"><div class="mark">↑</div><div class="logo">Skill<span>Up</span></div><p>Um pouquinho todo dia. Idiomas e habilidades com desafios rápidos, metas e conquistas.</p><button class="btn" onclick="go(1)">Começar minha jornada</button><button class="btn ghost" onclick="go(3)">Já tenho conta</button></div></section>
+<section class="phone" aria-label="Protótipo interativo do SkillUp">
+<!-- 01 Abertura -->
+<div class="screen" data-name="01 · Abertura"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div style="margin-top:34px"><span class="bubble b1">Hello!</span><span class="bubble b2">¡Hola!</span><br><span class="bubble b3">Bonjour</span><span class="bubble b4">Olá!</span></div>
+<h2 style="font-size:31px;line-height:1.15;margin-top:26px">Fale um novo idioma em <span style="color:var(--green)">10 minutos</span> por dia</h2>
+<p class="muted">Lições curtas de conversa, com sequência diária e conquistas para não perder o ritmo.</p>
+<div class="langchips"><span>Inglês</span><span>Espanhol</span><span>Francês</span><span>+ 8 idiomas</span></div>
+<div style="margin-top:64px"><button class="btn" onclick="go(2)">Começar agora</button>
+<button class="btn ghost" onclick="go(1)">Já tenho conta</button></div></div>
 
-<section class="screen" data-name="Cadastro e login"><div class="status"><span>9:41</span><span>●●●</span></div><div class="logo">Skill<span>Up</span></div><h2>Crie sua conta</h2><p class="muted">Salve seu progresso e mantenha sua sequência de estudos.</p>
-<label>Nome</label><input value="Nicolas Barbosa"><label>E-mail</label><input value="nicolas@exemplo.com"><label>Senha</label><input type="password" value="12345678">
-<button class="btn" onclick="toast('Conta criada! Vamos montar sua meta.');go(2)">Criar conta grátis</button><button class="btn ghost" onclick="go(2)">Continuar com Google</button></section>
+<!-- 02 Login -->
+<div class="screen" data-name="02 · Login"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<h2 style="margin-top:26px">Bem-vindo de volta</h2><p class="muted">Continue sua sequência e retome a lição de onde parou.</p>
+<label>E-mail</label><input value="nicolas@exemplo.com" aria-label="E-mail">
+<label>Senha</label><input type="password" value="123456789" aria-label="Senha">
+<div class="forgot">Esqueci minha senha</div>
+<button class="btn" onclick="go(3)">Entrar</button>
+<button class="btn ghost" onclick="go(3)">Continuar com Google</button>
+<p class="small" style="text-align:center;margin-top:90px">Ainda não tem conta? <b style="color:var(--green)">Cadastre-se</b></p></div>
 
-<section class="screen" data-name="Onboarding"><div class="status"><span>9:41</span><span>1 de 3</span></div><h2>Qual é o seu objetivo?</h2><p class="muted">Escolha um ou mais. A gente monta sua trilha a partir daqui.</p><div id="goals"></div>
-<h3>Quanto tempo por dia?</h3><div class="row"><button class="goal" onclick="pickTime(this)">5 min</button><button class="goal on" onclick="pickTime(this)">10 min</button><button class="goal" onclick="pickTime(this)">20 min</button></div>
-<button class="btn" onclick="toast('Objetivos salvos! Sua trilha está pronta.');go(3)">Continuar</button></section>
+<!-- 03 Objetivos -->
+<div class="screen" data-name="03 · Objetivos"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<h2 style="margin-top:14px">Qual é o seu objetivo?</h2><p class="muted">Personalizamos sua trilha a partir da sua meta.</p>
+<div style="height:14px"></div>
+<div id="goals">
+<button class="opt sel" onclick="pick(this,'goals')"><span class="radio">✓</span><span><b>Trabalho</b><span class="small">Inglês para reuniões e entrevistas</span></span></button>
+<button class="opt" onclick="pick(this,'goals')"><span class="radio"></span><span><b>Viagem</b><span class="small">Frases úteis para o dia a dia</span></span></button>
+<button class="opt" onclick="pick(this,'goals')"><span class="radio"></span><span><b>Estudos</b><span class="small">Vocabulário acadêmico</span></span></button>
+<button class="opt" onclick="pick(this,'goals')"><span class="radio"></span><span><b>Hobby</b><span class="small">Aprender por prazer, sem pressa</span></span></button>
+</div>
+<h3>Tempo por dia</h3>
+<div class="seg" id="times"><button onclick="pickSeg(this,'times')">5 min</button><button class="on" onclick="pickSeg(this,'times')">10 min</button><button onclick="pickSeg(this,'times')">20 min</button></div>
+<button class="btn" style="margin-top:26px" onclick="go(3)">Continuar</button></div>
 
-<section class="screen" data-name="Início"><div class="status"><span>9:41</span><span>🔔</span></div><div class="top"><div><div class="small">Bom dia, Nicolas 👋</div><h2>Bora subir de nível?</h2></div><div class="avatar">N</div></div>
-<div class="card dark"><div class="row"><div><div class="small">Sequência de estudos</div><div class="streak">🔥 12 dias</div></div><div style="text-align:right"><strong style="font-size:26px">1.240</strong><div class="small">pontos</div></div></div>
-<div class="bar"><i id="dailyBar" style="width:70%"></i></div><div class="row"><span class="small">Meta diária: 7 de 10 min</span><strong>70%</strong></div></div>
-<button class="btn" onclick="go(6)">Continuar lição de inglês</button>
-<h3>Desafio do dia</h3><div class="card"><div class="row"><div><strong>🎯 10 palavras novas</strong><div class="small">Complete e ganhe 50 pontos</div></div><strong style="color:#16a34a">6/10</strong></div><div class="bar"><i style="width:60%"></i></div></div>
-<h3>Suas habilidades</h3><div class="card">🇺🇸 <strong>Inglês</strong> · Nível 6<div class="bar"><i style="width:64%"></i></div><div class="small">64% para o nível 7</div></div>
-<div class="card">🎨 <strong>Design</strong> · Nível 4<div class="bar"><i style="width:42%"></i></div><div class="small">42% para o nível 5</div></div></section>
+<!-- 04 Início -->
+<div class="screen" data-name="04 · Início"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div class="head"><div class="avatar">N</div><div><div class="name">Nicolas</div><div class="sub">Bem-vindo de volta</div></div>
+<button class="iconbtn" aria-label="Favoritos">♡</button></div>
+<div class="goal"><div><h3>Sua meta diária</h3><div class="small">Você concluiu 70% da meta de hoje. Faltam 3 minutos!</div>
+<button class="pillbtn" onclick="go(6)">Continuar ◎</button></div>
+<div style="text-align:center"><div class="streak">12</div><div class="small" style="margin-top:6px">dias de sequência</div></div></div>
+<div class="section">Trilha de hoje <span>Inglês ⌄</span></div>
+<div class="card">
+<button class="row" onclick="go(6)"><span class="time">09:00</span><span class="bar"></span><span><b>Saudações e apresentações</b><span class="small">Vocabulário essencial<br>Até 09:10</span></span><span class="chev">›</span></button>
+<button class="row" onclick="go(6)"><span class="time">10:30</span><span class="bar g"></span><span><b>No trabalho</b><span class="small">Frases para reuniões<br>Até 10:45</span></span><span class="chev">›</span></button>
+<button class="row" onclick="go(7)"><span class="time">12:00</span><span class="bar o"></span><span><b>Revisão rápida</b><span class="small">10 palavras de ontem<br>Até 12:05</span></span><span class="chev">›</span></button>
+</div>
+<div class="section">Desafio do dia</div>
+<div class="card" style="padding:16px"><b style="font-size:13.5px">Quiz relâmpago — <span style="color:var(--green)">20 XP</span></b>
+<div class="small" style="margin:4px 0 12px">5 perguntas · termina em 2 min</div>
+<button class="btn" style="width:auto;padding:10px 18px;background:var(--ink)" onclick="go(7)">Jogar agora</button></div></div>
 
-<section class="screen" data-name="Idiomas e habilidades"><div class="status"><span>9:41</span><span>●●●</span></div><h2>O que você quer aprender?</h2><p class="muted">Idiomas e habilidades para a vida e para o trabalho.</p><div id="langs"></div>
-<button class="btn" onclick="toast('Trilha adicionada ao seu plano!');go(5)">Adicionar à minha trilha</button></section>
+<!-- 05 Idiomas -->
+<div class="screen" data-name="05 · Idiomas"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div class="head"><div class="avatar">N</div><div><div class="name">Nicolas</div><div class="sub">Bem-vindo de volta</div></div>
+<button class="iconbtn" aria-label="Favoritos">♡</button></div>
+<div class="seg"><button class="on">Idiomas</button><button onclick="toast('Habilidades demonstrativas')">Habilidades</button><button onclick="go(7)">Revisão</button></div>
+<button class="lang" onclick="go(5)"><b>Inglês</b><span class="go">Continuar</span><div class="small">Nível A2 · 68% da trilha</div><div class="progress"><i style="width:68%"></i></div></button>
+<button class="lang b" onclick="go(5)"><b>Espanhol</b><span class="go">Continuar</span><div class="small">Nível A1 · 24% da trilha</div><div class="progress"><i style="width:24%"></i></div></button>
+<button class="lang o" onclick="toast('Francês demonstrativo')"><b>Francês</b><span class="go">Iniciar</span><div class="small">Comece do zero</div><div class="progress"><i style="width:0"></i></div></button>
+<button class="lang n" onclick="toast('Programação demonstrativa')"><b>Programação</b><span class="go">Iniciar</span><div class="small">Lógica e Python básico</div><div class="progress"><i style="width:0"></i></div></button></div>
 
-<section class="screen" data-name="Trilhas"><div class="status"><span>9:41</span><span>🔥 12</span></div><h2>Trilha de Inglês</h2><p class="muted">Unidade 3 · Conversas do dia a dia</p>
-<div class="path"><button class="node done" onclick="toast('Lição concluída. +20 pontos!')">✓</button><button class="node done" onclick="toast('Lição concluída. +20 pontos!')">✓</button><button class="node now" onclick="go(6)">💬</button><button class="node" onclick="toast('Complete a lição atual para desbloquear.')">🔒</button><button class="node" onclick="toast('Complete a lição atual para desbloquear.')">🏆</button></div>
-<div class="card"><strong>Próxima lição: Pedindo comida</strong><div class="small">Vocabulário e frases úteis · 5 min · +20 pontos</div></div>
-<button class="btn" onclick="go(6)">Começar lição</button></section>
+<!-- 06 Trilhas -->
+<div class="screen" data-name="06 · Trilhas"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<h2 style="margin-top:14px">Trilha de Inglês</h2><p class="muted">Unidade 3 · Conversas do dia a dia</p>
+<div class="path">
+<div class="nodewrap"><button class="node done" onclick="toast('Saudações concluída ✓')">✓</button><b>Saudações</b><span class="small">Concluído</span></div>
+<div class="nodewrap"><button class="node done" onclick="toast('Apresentações concluída ✓')">✓</button><b>Apresentações</b><span class="small">Concluído</span></div>
+<div class="nodewrap"><button class="node now" onclick="go(6)">3</button><b>No restaurante</b><span class="small">Você está aqui</span></div>
+<div class="nodewrap"><button class="node" onclick="toast('Conclua a etapa 3 para desbloquear')">4</button><b>Viagem e transporte</b><span class="small">Bloqueado</span></div>
+<div class="nodewrap"><button class="node" onclick="toast('Conclua a etapa 4 para desbloquear')">5</button><b>No trabalho</b><span class="small">Bloqueado</span></div>
+</div>
+<button class="btn" onclick="go(6)">Continuar lição</button></div>
 
-<section class="screen" data-name="Lição"><div class="status"><span>9:41</span><span>❤️ 5</span></div><div class="bar"><i style="width:40%"></i></div><div class="small">Lição 3 de 8 · Pedindo comida</div>
-<h2>Como dizer “a conta, por favor”?</h2><div class="card" style="text-align:center;padding:30px"><div style="font-size:52px">🧾</div><div style="font-size:26px;font-weight:900">The check, please</div><div class="small">/ðə tʃek pliz/ · toque para ouvir 🔊</div></div>
-<p class="muted"><strong>Exemplo:</strong> “Excuse me, the check, please.”<br>Em português: “Com licença, a conta, por favor.”</p>
-<div class="card">💡 <strong>Dica:</strong> nos Estados Unidos, “check” é a conta do restaurante. “Bill” também funciona.</div>
-<button class="btn" onclick="go(7)">Praticar agora</button></section>
+<!-- 07 Lição -->
+<div class="screen" data-name="07 · Lição"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div class="seg" style="margin-top:4px"><button class="on">Lição</button><button onclick="go(7)">Revisão</button></div>
+<div class="vocab"><div class="k">Vocabulário</div><h2>“Good morning”</h2>
+<p class="muted">Significa “bom dia”. Use ao cumprimentar alguém pela manhã, em contextos formais e informais.</p>
+<button class="listen" onclick="toast('Áudio demonstrativo de pronúncia')">▶ Ouvir pronúncia</button></div>
+<div class="section">Exemplos</div>
+<div class="example"><b>Good morning, Ana!</b><span class="small">Bom dia, Ana!</span></div>
+<div class="example"><b>Good morning, everyone.</b><span class="small">Bom dia a todos.</span></div>
+<button class="btn" style="margin-top:26px" onclick="go(7)">Praticar agora</button></div>
 
-<section class="screen" data-name="Exercícios"><div class="status"><span>9:41</span><span>❤️ <span id="lives">5</span></span></div><div class="bar"><i id="quizBar" style="width:25%"></i></div><div class="small">Exercício <span id="qNum">1</span> de 4</div>
-<h2 id="qText"></h2><div id="opts"></div><div class="feedback" id="fb"></div>
-<button class="btn" id="nextBtn" style="display:none" onclick="nextQ()">Continuar</button></section>
+<!-- 08 Exercício -->
+<div class="screen" data-name="08 · Exercício"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+<span class="small">Exercício 3 de 5</span><span class="hearts" id="hearts">♥♥♥</span></div>
+<div class="progress" style="margin:10px 0 26px"><i style="width:60%"></i></div>
+<h2>Como se diz “obrigado” em inglês?</h2>
+<div style="height:16px"></div>
+<div id="answers">
+<button class="opt" data-ok="0" onclick="pick(this,'answers')"><span class="radio"></span><span><b>Please</b></span></button>
+<button class="opt" data-ok="1" onclick="pick(this,'answers')"><span class="radio"></span><span><b>Thank you</b></span></button>
+<button class="opt" data-ok="0" onclick="pick(this,'answers')"><span class="radio"></span><span><b>Excuse me</b></span></button>
+<button class="opt" data-ok="0" onclick="pick(this,'answers')"><span class="radio"></span><span><b>Good night</b></span></button>
+</div>
+<div class="feedback" id="feedback"></div>
+<button class="btn" id="checkBtn" style="margin-top:22px" onclick="checkAnswer()">Verificar</button></div>
 
-<section class="screen" data-name="Resultado"><div class="status"><span>9:41</span><span>●●●</span></div><div style="text-align:center;margin-top:36px"><div style="font-size:84px">🎉</div><h2>Lição concluída!</h2><p class="muted">Você mandou muito bem, Nicolas.</p></div>
-<div class="row"><div class="card" style="flex:1;text-align:center"><strong style="font-size:30px;color:#16a34a" id="score">+80</strong><div class="small">pontos ganhos</div></div><div class="card" style="flex:1;text-align:center"><strong style="font-size:30px" id="acc">100%</strong><div class="small">de acertos</div></div></div>
-<div class="card dark"><div class="row"><span>🔥 Sequência</span><strong>13 dias</strong></div><div class="bar"><i style="width:100%"></i></div><div class="small">Meta diária batida! 10 de 10 minutos.</div></div>
-<button class="btn" onclick="go(9)">Ver conquistas</button><button class="btn ghost" onclick="go(3)">Voltar ao início</button></section>
+<!-- 09 Resultado -->
+<div class="screen" data-name="09 · Resultado"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div class="hero" style="margin-top:40px"><div class="mark" style="color:var(--gold)">★</div>
+<h2>Muito bem, Nicolas!</h2><p class="muted">Você concluiu a lição e manteve sua sequência de 12 dias.</p></div>
+<div class="stats"><div class="stat"><b>+20</b><span>XP ganhos</span></div>
+<div class="stat"><b>4/5</b><span>acertos</span></div>
+<div class="stat"><b>12</b><span>dias seguidos</span></div></div>
+<button class="btn" style="margin-top:20px" onclick="go(5)">Próxima lição</button>
+<button class="btn ghost" onclick="go(3)">Voltar ao início</button></div>
 
-<section class="screen" data-name="Conquistas"><div class="status"><span>9:41</span><span>●●●</span></div><h2>Conquistas</h2><p class="muted">Medalhas e evolução da sua jornada.</p>
-<div class="row"><div class="card medal" style="flex:1"><div class="ic">🔥</div><strong>Em chamas</strong><div class="small">12 dias seguidos</div></div><div class="card medal" style="flex:1"><div class="ic">🎯</div><strong>Na mosca</strong><div class="small">Lição perfeita</div></div></div>
-<div class="row"><div class="card medal" style="flex:1"><div class="ic">📚</div><strong>Leitor</strong><div class="small">50 lições</div></div><div class="card medal" style="flex:1;opacity:.55"><div class="ic">🏆</div><strong>Campeão</strong><div class="small">30 dias seguidos</div></div></div>
-<h3>Evolução por habilidade</h3><div class="card">🇺🇸 Inglês · Nível 6<div class="bar"><i style="width:64%"></i></div>🎨 Design · Nível 4<div class="bar"><i style="width:42%"></i></div>💻 Programação · Nível 2<div class="bar"><i style="width:25%"></i></div></div></section>
-
-<section class="screen" data-name="Calendário"><div class="status"><span>9:41</span><span>●●●</span></div><h2>Calendário de estudos</h2><p class="muted">Dezembro de 2026 · 🔥 12 dias de sequência</p>
-<div class="cal" id="cal"></div>
-<div class="card"><strong>Meta da semana</strong><div class="bar"><i style="width:80%"></i></div><div class="small">4 de 5 dias estudados · faltam 10 minutos hoje</div></div>
-<button class="btn" onclick="go(6)">Estudar agora</button></section>
-
-<section class="screen" data-name="Perfil"><div class="status"><span>9:41</span><span>⚙️</span></div><div style="text-align:center"><div class="avatar" style="width:92px;height:92px;font-size:36px;margin:0 auto">N</div><h2>Nicolas Barbosa</h2><p class="muted">Nível 6 · 1.240 pontos · 🔥 12 dias</p></div>
-<div class="card"><div class="row"><div><strong>Meta diária</strong><div class="small">10 minutos por dia</div></div><strong style="color:#16a34a">Editar</strong></div></div>
-<div class="card"><div class="row"><div><strong>Lembretes de estudo</strong><div class="small">Todos os dias às 19h</div></div><div class="switch"></div></div></div>
-<div class="card"><div class="row"><div><strong>Sons e vibração</strong><div class="small">Feedback das respostas</div></div><div class="switch"></div></div></div>
-<div class="card" onclick="go(9)">🏅 <strong>Minhas conquistas</strong></div><div class="card" onclick="go(10)">📅 <strong>Calendário de estudos</strong></div>
-<button class="btn ghost" onclick="go(0)">Sair da conta</button></section>
-
-<div class="toast" id="toast"></div><nav class="nav" id="nav"></nav>
+<!-- 10 Conquistas -->
+<div class="screen" data-name="10 · Conquistas"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div class="head"><div class="avatar">N</div><div><div class="name">Nicolas</div><div class="sub">Bem-vindo de volta</div></div>
+<button class="iconbtn" aria-label="Favoritos">♡</button></div>
+<div class="seg"><button class="on">Conquistas</button><button onclick="toast('Ranking demonstrativo')">Ranking</button><button onclick="toast('Amigos demonstrativo')">Amigos</button></div>
+<div class="card" style="padding:18px"><div class="k" style="color:var(--green);font-size:10.5px;font-weight:850;letter-spacing:.1em">SEU NÍVEL</div>
+<h3 style="margin:8px 0">Explorador · Nível 6</h3>
+<div class="progress"><i style="width:85%"></i></div>
+<div class="small">1.440 XP · faltam 260 XP para o nível 7</div></div>
+<div class="section">Medalhas</div>
+<div class="medals">
+<div class="medal"><div class="ic">★</div><b>Sequência</b><span class="small">12 dias</span></div>
+<div class="medal"><div class="ic">◆</div><b>Vocabulário</b><span class="small">200 palavras</span></div>
+<div class="medal"><div class="ic">●</div><b>Pronúncia</b><span class="small">50 áudios</span></div>
+<div class="medal"><div class="ic">▲</div><b>Quiz</b><span class="small">10 perfeitos</span></div>
 </div></div>
+
+<!-- 11 Calendário -->
+<div class="screen" data-name="11 · Calendário"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<h2 style="margin-top:14px">Calendário</h2><p class="muted">Dezembro · 18 dias de estudo</p>
+<div class="card" style="padding:18px;margin-top:16px"><div class="cal" id="cal"></div></div>
+<div class="section">Resumo do mês</div>
+<div class="card" style="padding:18px"><div class="stats" style="margin:0">
+<div class="stat" style="border:0"><b>18</b><span>dias estudados</span></div>
+<div class="stat" style="border:0"><b>340</b><span>minutos</span></div>
+<div class="stat" style="border:0"><b>12</b><span>dias seguidos</span></div></div></div></div>
+
+<!-- 12 Perfil -->
+<div class="screen" data-name="12 · Perfil"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div class="head"><div class="avatar">N</div><div><div class="name">Nicolas</div><div class="sub">Bem-vindo de volta</div></div>
+<button class="iconbtn" aria-label="Favoritos">♡</button></div>
+<div class="card" style="padding:26px;text-align:center"><div class="avatar" style="width:62px;height:62px;font-size:24px;margin:0 auto 12px">N</div>
+<b>Nicolas Barbosa</b></div>
+<div class="stats"><div class="stat"><b>A2</b><span>inglês</span></div>
+<div class="stat"><b>1.440</b><span>XP total</span></div>
+<div class="stat"><b>12</b><span>dias seguidos</span></div></div>
+<div class="section">Minha conta</div>
+<div class="menu">
+<button onclick="go(4)">Meus idiomas <span>›</span></button>
+<button onclick="go(9)">Conquistas <span>›</span></button>
+<button onclick="toast('Configurações demonstrativas')">Configurações <span>›</span></button>
+<button onclick="toast('Ajuda demonstrativa')">Ajuda e suporte <span>›</span></button>
+</div></div>
+
+<nav class="nav" aria-label="Navegação do protótipo"><button data-nav="0" onclick="go(3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Início</span></button><button data-nav="1" onclick="go(4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v14H6a1 1 0 0 1-1-1V4Z"/><path d="M5 17a1 1 0 0 1 1-1h13"/></svg><span>Idiomas</span></button><button data-nav="2" onclick="go(6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>Lição</span></button><button data-nav="3" onclick="go(11)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg><span>Perfil</span></button></nav>
+<div class="toast" id="toast"></div>
+</section>
+</main>
 <script>
 const screens=[...document.querySelectorAll('.screen')];
-document.getElementById('screenList').innerHTML=screens.map((s,i)=>`<button onclick="go(${i})">${i+1}. ${s.dataset.name}</button>`).join('');
-const navItems=[[3,'⌂','Início'],[5,'◎','Trilha'],[9,'🏅','Conquistas'],[10,'📅','Calendário'],[11,'●','Perfil']];
-function go(i){screens.forEach((s,j)=>s.classList.toggle('on',i===j));screens[i].scrollTop=0;
-document.querySelectorAll('#screenList button').forEach((b,j)=>b.classList.toggle('on',i===j));
-document.getElementById('nav').innerHTML=navItems.map(n=>`<button class="${n[0]===i?'on':''}" onclick="go(${n[0]})"><span>${n[1]}</span>${n[2]}</button>`).join('')}
-go(0);
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800)}
-const goals=[['💼','Trabalho e carreira','Inglês para entrevistas e reuniões'],['✈️','Viagens','Frases úteis para viajar sem medo'],['🎓','Estudos','Preparação para provas e faculdade'],['🧠','Desenvolvimento pessoal','Novos hábitos e habilidades']];
-document.getElementById('goals').innerHTML=goals.map((g,i)=>`<button class="goal ${i===0?'on':''}" onclick="this.classList.toggle('on')"><span class="ic">${g[0]}</span><span>${g[1]}<small>${g[2]}</small></span></button>`).join('');
-function pickTime(el){el.parentElement.querySelectorAll('.goal').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
-const langs=[['🇺🇸','Inglês','Do básico à fluência','Nível 6'],['🇪🇸','Espanhol','Para viagens e trabalho','Novo'],['🎨','Design UX/UI','Figma e prototipação','Nível 4'],['💻','Programação','HTML, CSS e JavaScript','Nível 2'],['📈','Marketing','Redes sociais e vendas','Novo']];
-document.getElementById('langs').innerHTML=langs.map((l,i)=>`<button class="goal ${i===0?'on':''}" onclick="this.classList.toggle('on')"><span class="ic">${l[0]}</span><span style="flex:1">${l[1]}<small>${l[2]}</small></span><small>${l[3]}</small></button>`).join('');
-const quiz=[{q:'Como se diz “a conta, por favor”?',o:['The check, please','The table, please','The menu, please'],a:0},
-{q:'O que significa “I would like water”?',o:['Eu quero a conta','Eu gostaria de água','Eu não gosto de água'],a:1},
-{q:'Como pedir o cardápio?',o:['The bill, please','A table for two','The menu, please'],a:2},
-{q:'“Thank you very much” significa:',o:['Muito obrigado','Até logo','Com licença'],a:0}];
-let qi=0,hits=0,answered=false;
-function renderQ(){answered=false;const q=quiz[qi];document.getElementById('qNum').textContent=qi+1;
-document.getElementById('quizBar').style.width=((qi+1)/quiz.length*100)+'%';document.getElementById('qText').textContent=q.q;
-document.getElementById('opts').innerHTML=q.o.map((o,i)=>`<button class="opt" onclick="answer(${i},this)">${o}</button>`).join('');
-document.getElementById('fb').className='feedback';document.getElementById('nextBtn').style.display='none'}
-function answer(i,el){if(answered)return;answered=true;const q=quiz[qi],ok=i===q.a;if(ok)hits++;
-document.querySelectorAll('.opt').forEach((b,j)=>{if(j===q.a)b.classList.add('right')});
-if(!ok){el.classList.add('wrong');const l=document.getElementById('lives');l.textContent=+l.textContent-1}
-const fb=document.getElementById('fb');fb.className='feedback on '+(ok?'ok':'no');
-fb.textContent=ok?'🎉 Correto! +20 pontos. Continue assim!':'💪 Quase! A resposta certa está em verde.';
-document.getElementById('nextBtn').style.display='block';
-document.getElementById('nextBtn').textContent=qi===quiz.length-1?'Ver resultado':'Continuar'}
-function nextQ(){if(qi<quiz.length-1){qi++;renderQ()}else{
-document.getElementById('score').textContent='+'+(hits*20);
-document.getElementById('acc').textContent=Math.round(hits/quiz.length*100)+'%';go(8)}}
-renderQ();
-const cal=document.getElementById('cal');let calHtml=['D','S','T','Q','Q','S','S'].map(d=>`<div class="head">${d}</div>`).join('');
-for(let d=1;d<=31;d++){calHtml+=`<div class="${d<=12?'done':''} ${d===14?'today':''}">${d}</div>`}
-cal.innerHTML=calHtml;
+const list=document.getElementById('screenList');
+const sections=[null, null, null, 0, 1, 1, 2, 2, 2, 3, 3, 3];
+screens.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.name;b.onclick=()=>go(i);list.appendChild(b)});
+function go(i){
+  screens.forEach((s,j)=>s.classList.toggle('on',j===i));
+  [...list.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+  document.querySelectorAll('[data-nav]').forEach(b=>{
+    b.classList.toggle('on',+b.dataset.nav===sections[i]);
+  });
+  screens[i].scrollTop=0;
+}
+let toastTimer;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function pick(btn,group){
+  document.querySelectorAll('#'+group+' .opt').forEach(o=>{o.classList.remove('sel');o.querySelector('.radio').textContent=''});
+  btn.classList.add('sel');btn.querySelector('.radio').textContent='✓';
+}
+function pickSeg(btn,group){
+  document.querySelectorAll('#'+group+' button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+let checked=false;
+function checkAnswer(){
+  if(checked){go(8);return}
+  const sel=document.querySelector('#answers .opt.sel');
+  const fb=document.getElementById('feedback');
+  if(!sel){fb.className='feedback err';fb.textContent='Escolha uma alternativa para verificar.';return}
+  checked=true;
+  if(sel.dataset.ok==='1'){fb.className='feedback ok';fb.textContent='Isso mesmo! “Thank you” é “obrigado”. +20 XP ✓'}
+  else{fb.className='feedback err';fb.textContent='Quase! A resposta certa é “Thank you”. Você perdeu uma vida.';
+    document.getElementById('hearts').textContent='♥♥♡'}
+  document.getElementById('checkBtn').textContent='Continuar';
+}
+const cal=document.getElementById('cal');
+'D S T Q Q S S'.split(' ').forEach(d=>{const s=document.createElement('span');s.textContent=d;cal.appendChild(s)});
+for(let d=1;d<=31;d++){const i=document.createElement('i');i.textContent=d;if(d<=18)i.className='done';cal.appendChild(i)}
+go(3);
 </script></body></html>
