@@ -1,0 +1,195 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão Fácil — Protótipo UX/UI de Nicolas Barbosa</title>
+<style>
+:root{--navy:#0b2447;--green:#16a34a;--green2:#22c55e;--bg:#f4f7fb;--line:#e2e8f0;--gray:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:#0f172a}
+.intro{max-width:1240px;margin:0 auto;padding:34px 22px 18px}.eyebrow{color:#16a34a;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+.intro h1{font-size:clamp(38px,5vw,58px);letter-spacing:-.04em;margin:12px 0}.intro h1 em{font-style:normal;color:#16a34a}.intro p{color:#475569;font-size:17px;line-height:1.6;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px}
+.app{max-width:1240px;margin:10px auto 50px;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:248px 1fr;min-height:780px;box-shadow:0 30px 80px rgba(11,36,71,.18)}
+aside{background:linear-gradient(180deg,#0b2447,#123a6d);color:#fff;padding:26px 18px;display:flex;flex-direction:column}
+.logo{font-size:26px;font-weight:900;letter-spacing:-.03em}.logo span{color:#4ade80}.logo small{display:block;font-size:10px;letter-spacing:.34em;color:#93c5fd;margin-top:4px}
+.company{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;margin:24px 0}.company small{color:#bfdbfe}
+nav{display:grid;gap:6px}nav button{display:flex;gap:12px;align-items:center;background:none;border:0;color:#bfdbfe;font:inherit;font-weight:700;text-align:left;padding:12px 14px;border-radius:13px;cursor:pointer}nav button:hover{background:rgba(255,255,255,.08)}nav button.on{background:#16a34a;color:#fff}
+.user{margin-top:auto;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:16px;padding:13px}.avatar{width:42px;height:42px;border-radius:50%;background:#22c55e;display:grid;place-items:center;font-weight:900}
+main{padding:28px 30px 40px;overflow:hidden}.screen{display:none}.screen.on{display:block}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h2{font-size:30px;letter-spacing:-.03em;margin:4px 0}h3{margin:24px 0 12px}.muted{color:var(--gray);line-height:1.55}.small{font-size:13px;color:var(--gray)}
+.btn{border:0;border-radius:13px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;background:#16a34a;color:#fff}.btn.navy{background:#0b2447}.btn.ghost{background:#fff;color:#0b2447;border:1.5px solid var(--line)}.btn.danger{background:#fff;color:#dc2626;border:1.5px solid #fecaca}.btn.sm{padding:8px 13px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}.kpi{border:1px solid var(--line);border-radius:20px;padding:20px;background:#fff}.kpi small{color:var(--gray);font-weight:800;text-transform:uppercase;letter-spacing:.06em}.kpi b{display:block;font-size:28px;margin:9px 0 4px;letter-spacing:-.03em}.up{color:#16a34a;font-weight:800}.down{color:#dc2626;font-weight:800}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.card{border:1px solid var(--line);border-radius:20px;padding:20px;background:#fff}
+.bars{display:flex;align-items:end;gap:14px;height:190px;padding-top:20px;border-bottom:2px solid var(--line)}.bar{flex:1;background:linear-gradient(180deg,#22c55e,#15803d);border-radius:10px 10px 0 0;position:relative;min-height:24px}.bar.alt{background:linear-gradient(180deg,#38bdf8,#2563eb)}.bar span{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:12px;color:var(--gray);font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:12px}th{text-align:left;color:var(--gray);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:12px 10px;border-bottom:1px solid var(--line)}td{padding:14px 10px;border-bottom:1px solid #f1f5f9}tr:hover td{background:#f8fafc}
+.tag{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}.tag.ok{background:#dcfce7;color:#166534}.tag.warn{background:#fef3c7;color:#92400e}.tag.bad{background:#fee2e2;color:#991b1b}.tag.info{background:#dbeafe;color:#1e40af}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select{flex:1;min-width:180px}
+input,select{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;font:inherit;background:#fff}input:focus,select:focus{outline:3px solid #bbf7d0;border-color:#16a34a}input.invalid{border-color:#dc2626;outline:3px solid #fee2e2}
+label{font-weight:700;font-size:14px;display:block;margin:14px 0 7px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.alert{display:flex;gap:14px;border:1px solid #fde68a;background:#fffbeb;border-radius:17px;padding:16px;margin:12px 0}.alert.green{border-color:#bbf7d0;background:#f0fdf4}.alert.blue{border-color:#bfdbfe;background:#eff6ff}
+.loginwrap{max-width:460px;margin:50px auto;text-align:center}.loginwrap .card{text-align:left;padding:30px}
+.toast{position:fixed;right:24px;bottom:24px;background:#0b2447;color:#fff;border-radius:16px;padding:16px 20px;font-weight:700;display:none;z-index:9;box-shadow:0 20px 50px rgba(0,0,0,.25)}.toast.on{display:block}
+.progress{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:#22c55e;border-radius:99px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:20px}nav{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.grid2,.formgrid{grid-template-columns:1fr}main{padding:22px}}
+</style></head><body>
+<div class="intro"><div class="eyebrow">Protótipo interativo · Sistema web SaaS UX/UI</div>
+<h1>Gestão <em>Fácil</em></h1><p>Plataforma de gestão para pequenas empresas e empreendedores: vendas, produtos, estoque, clientes, fornecedores, despesas, relatórios e transações em um único sistema, com menu lateral, dashboard com gráficos e tabelas com filtros. 12 telas navegáveis — projeto conceitual de estudo de Nicolas Barbosa.</p>
+<div class="chips"><span class="chip">Azul escuro · Branco · Verde</span><span class="chip">12 telas</span><span class="chip">Dashboard com gráficos</span><span class="chip">Cadastro e edição</span></div></div>
+
+<div class="app"><aside><div class="logo">Gestão<span>Fácil</span><small>PEQUENAS EMPRESAS</small></div>
+<div class="company"><small>Empresa</small><div><strong>Loja da Ana</strong></div><small>Plano Essencial · Paulínia, SP</small></div>
+<nav id="nav"></nav>
+<div class="user"><div class="avatar">N</div><div><strong>Nicolas Barbosa</strong><div class="small" style="color:#bfdbfe">Administrador</div></div></div></aside>
+
+<main>
+<section class="screen on" data-name="Login"><div class="loginwrap"><div class="logo" style="color:#0b2447;font-size:42px">Gestão<span>Fácil</span></div><h2>Bem-vindo de volta</h2><p class="muted">Acesse o painel da sua empresa.</p>
+<div class="card"><label>E-mail</label><input id="loginEmail" value="nicolas@lojadaana.com.br"><label>Senha</label><input id="loginPass" type="password" value="12345678">
+<p class="small" id="loginMsg"></p><button class="btn" style="width:100%" onclick="login()">Entrar no sistema</button>
+<button class="btn ghost" style="width:100%;margin-top:10px" onclick="go(1)">Entrar como demonstração</button><p class="small" style="text-align:center">Esqueci minha senha · Criar conta grátis</p></div></div></section>
+
+<section class="screen" data-name="Dashboard"><div class="top"><div><h2>Olá, Nicolas 👋</h2><p class="muted">Resumo da Loja da Ana em dezembro de 2026.</p></div><div style="display:flex;gap:10px"><button class="btn ghost" onclick="go(10)">🔔 Alertas (3)</button><button class="btn" onclick="go(2)">+ Nova venda</button></div></div>
+<div class="kpis">
+<div class="kpi"><small>Total de vendas</small><b>1.284</b><span class="up">↑ 12% vs. novembro</span></div>
+<div class="kpi"><small>Faturamento mensal</small><b>R$ 84.520</b><span class="up">↑ 18% vs. novembro</span></div>
+<div class="kpi"><small>Despesas</small><b>R$ 31.240</b><span class="down">↑ 4% vs. novembro</span></div>
+<div class="kpi"><small>Lucro estimado</small><b style="color:#16a34a">R$ 53.280</b><span class="up">Margem de 63%</span></div></div>
+<div class="grid2"><div class="card"><div class="top"><h3 style="margin:0">Gráfico de vendas</h3><span class="tag ok">Últimos 7 dias</span></div>
+<div class="bars"><div class="bar" style="height:45%"><span>Seg</span></div><div class="bar alt" style="height:62%"><span>Ter</span></div><div class="bar" style="height:55%"><span>Qua</span></div><div class="bar alt" style="height:78%"><span>Qui</span></div><div class="bar" style="height:92%"><span>Sex</span></div><div class="bar" style="height:100%"><span>Sáb</span></div><div class="bar alt" style="height:70%"><span>Dom</span></div></div><p class="small" style="margin-top:36px">Pico no sábado: R$ 18.430 em vendas.</p></div>
+<div class="card"><h3 style="margin-top:0">⚠️ Estoque baixo</h3><div id="lowStock"></div><button class="btn ghost" style="width:100%" onclick="go(4)">Ver controle de estoque</button></div></div>
+<div class="card" style="margin-top:16px"><div class="top"><h3 style="margin:0">Últimas movimentações</h3><button class="btn ghost sm" onclick="go(9)">Ver histórico</button></div>
+<table><tr><th>Descrição</th><th>Tipo</th><th>Data</th><th>Valor</th></tr>
+<tr><td>Venda #1284 — Maria Silva</td><td><span class="tag ok">Receita</span></td><td>Hoje, 14:32</td><td><strong>+ R$ 349,90</strong></td></tr>
+<tr><td>Compra de mercadorias — Distribuidora Sul</td><td><span class="tag bad">Despesa</span></td><td>Hoje, 11:05</td><td><strong>− R$ 2.480,00</strong></td></tr>
+<tr><td>Venda #1283 — João Pereira</td><td><span class="tag ok">Receita</span></td><td>Ontem, 17:48</td><td><strong>+ R$ 189,90</strong></td></tr></table></div></section>
+
+<section class="screen" data-name="Vendas"><div class="top"><div><h2>Vendas</h2><p class="muted">Acompanhe e registre as vendas da loja.</p></div><button class="btn" onclick="toast('Nova venda iniciada (demonstração)')">+ Nova venda</button></div>
+<div class="toolbar"><input id="saleSearch" placeholder="⌕ Buscar por cliente ou número..." oninput="renderSales()"><select id="saleFilter" onchange="renderSales()"><option value="">Todos os status</option><option>Pago</option><option>Pendente</option><option>Cancelado</option></select></div>
+<div class="card"><table><tr><th>Pedido</th><th>Cliente</th><th>Data</th><th>Pagamento</th><th>Status</th><th>Total</th></tr><tbody id="salesBody"></tbody></table></div></section>
+
+<section class="screen" data-name="Produtos"><div class="top"><div><h2>Produtos</h2><p class="muted">Cadastre, edite e organize seu catálogo.</p></div><button class="btn" onclick="document.getElementById('prodName').focus()">+ Novo produto</button></div>
+<div class="grid2"><div class="card"><div class="toolbar" style="margin-top:0"><input id="prodSearch" placeholder="⌕ Buscar produto..." oninput="renderProducts()"></div>
+<table><tr><th>Produto</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr><tbody id="prodBody"></tbody></table></div>
+<div class="card"><h3 style="margin-top:0" id="formTitle">Cadastrar produto</h3>
+<label>Nome do produto *</label><input id="prodName" placeholder="Ex.: Camiseta básica">
+<label>Categoria</label><select id="prodCat"><option>Roupas</option><option>Calçados</option><option>Acessórios</option><option>Eletrônicos</option></select>
+<div class="formgrid"><div><label>Preço (R$) *</label><input id="prodPrice" type="number" step="0.01" placeholder="79,90"></div>
+<div><label>Estoque inicial</label><input id="prodStock" type="number" value="20"></div></div>
+<p class="small" id="prodMsg"></p><button class="btn" style="width:100%" onclick="saveProduct()">Salvar produto</button></div></div></section>
+
+<section class="screen" data-name="Estoque"><div class="top"><div><h2>Controle de estoque</h2><p class="muted">Níveis, entradas e alertas de reposição.</p></div><button class="btn navy" onclick="toast('Relatório de estoque exportado (demonstração)')">Exportar</button></div>
+<div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><small>Itens em estoque</small><b id="stockTotal">—</b></div><div class="kpi"><small>Produtos cadastrados</small><b id="stockKinds">—</b></div><div class="kpi"><small>Alertas de reposição</small><b style="color:#d97706" id="stockAlerts">—</b></div></div>
+<div class="card"><table><tr><th>Produto</th><th>Categoria</th><th>Quantidade</th><th>Nível</th><th>Status</th></tr><tbody id="stockBody"></tbody></table></div></section>
+
+<section class="screen" data-name="Clientes"><div class="top"><div><h2>Clientes</h2><p class="muted">Base de clientes e histórico de compras.</p></div><button class="btn" onclick="toast('Formulário de cliente (demonstração)')">+ Novo cliente</button></div>
+<div class="toolbar"><input placeholder="⌕ Buscar cliente..." oninput="filterRows(this,'clientsBody')"></div>
+<div class="card"><table><tr><th>Cliente</th><th>Contato</th><th>Compras</th><th>Total gasto</th><th>Última compra</th></tr><tbody id="clientsBody">
+<tr><td><strong>Maria Silva</strong></td><td>maria@email.com</td><td>24</td><td>R$ 4.820,00</td><td>Hoje</td></tr>
+<tr><td><strong>João Pereira</strong></td><td>joao@email.com</td><td>17</td><td>R$ 3.140,00</td><td>Ontem</td></tr>
+<tr><td><strong>Ana Costa</strong></td><td>ana@email.com</td><td>31</td><td>R$ 6.905,00</td><td>12/12/2026</td></tr>
+<tr><td><strong>Carlos Lima</strong></td><td>carlos@email.com</td><td>8</td><td>R$ 1.260,00</td><td>08/12/2026</td></tr></tbody></table></div></section>
+
+<section class="screen" data-name="Fornecedores"><div class="top"><div><h2>Fornecedores</h2><p class="muted">Parceiros, prazos e pedidos de compra.</p></div><button class="btn" onclick="toast('Formulário de fornecedor (demonstração)')">+ Novo fornecedor</button></div>
+<div class="card"><table><tr><th>Fornecedor</th><th>Categoria</th><th>Prazo médio</th><th>Último pedido</th><th>Status</th></tr>
+<tr><td><strong>Distribuidora Sul</strong></td><td>Roupas</td><td>5 dias</td><td>Hoje</td><td><span class="tag ok">Ativo</span></td></tr>
+<tr><td><strong>Têxtil Campinas</strong></td><td>Tecidos</td><td>7 dias</td><td>10/12/2026</td><td><span class="tag ok">Ativo</span></td></tr>
+<tr><td><strong>ImportaTech</strong></td><td>Eletrônicos</td><td>15 dias</td><td>28/11/2026</td><td><span class="tag warn">Aguardando entrega</span></td></tr></table></div></section>
+
+<section class="screen" data-name="Despesas"><div class="top"><div><h2>Despesas</h2><p class="muted">Controle de custos fixos e variáveis.</p></div><button class="btn" onclick="toast('Nova despesa (demonstração)')">+ Nova despesa</button></div>
+<div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><small>Despesas do mês</small><b>R$ 31.240</b></div><div class="kpi"><small>A vencer (7 dias)</small><b style="color:#d97706">R$ 4.180</b></div><div class="kpi"><small>Pagas</small><b style="color:#16a34a">R$ 27.060</b></div></div>
+<div class="card"><table><tr><th>Despesa</th><th>Categoria</th><th>Vencimento</th><th>Status</th><th>Valor</th></tr>
+<tr><td>Aluguel da loja</td><td>Infraestrutura</td><td>10/12/2026</td><td><span class="tag ok">Pago</span></td><td>R$ 3.500,00</td></tr>
+<tr><td>Compra de mercadorias</td><td>Estoque</td><td>Hoje</td><td><span class="tag ok">Pago</span></td><td>R$ 2.480,00</td></tr>
+<tr><td>Energia elétrica</td><td>Utilidades</td><td>18/12/2026</td><td><span class="tag warn">A vencer</span></td><td>R$ 680,00</td></tr>
+<tr><td>Anúncios online</td><td>Marketing</td><td>20/12/2026</td><td><span class="tag warn">A vencer</span></td><td>R$ 900,00</td></tr></table></div></section>
+
+<section class="screen" data-name="Relatórios"><div class="top"><div><h2>Relatórios financeiros</h2><p class="muted">Visão clara da saúde da empresa.</p></div><select style="width:auto"><option>Dezembro de 2026</option><option>Novembro de 2026</option><option>Últimos 6 meses</option></select></div>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">Receitas × despesas (6 meses)</h3>
+<div class="bars"><div class="bar" style="height:52%"><span>Jul</span></div><div class="bar" style="height:60%"><span>Ago</span></div><div class="bar" style="height:58%"><span>Set</span></div><div class="bar" style="height:72%"><span>Out</span></div><div class="bar" style="height:84%"><span>Nov</span></div><div class="bar" style="height:100%"><span>Dez</span></div></div>
+<p class="small" style="margin-top:36px">Crescimento consistente de receita no semestre.</p></div>
+<div class="card"><h3 style="margin-top:0">Resumo do mês</h3>
+<table><tr><td>Receitas</td><td><strong style="color:#16a34a">R$ 84.520,00</strong></td></tr>
+<tr><td>Despesas</td><td><strong style="color:#dc2626">R$ 31.240,00</strong></td></tr>
+<tr><td>Lucro estimado</td><td><strong>R$ 53.280,00</strong></td></tr>
+<tr><td>Ticket médio</td><td><strong>R$ 65,83</strong></td></tr>
+<tr><td>Produto mais vendido</td><td><strong>Camiseta básica</strong></td></tr></table>
+<button class="btn" style="width:100%;margin-top:16px" onclick="toast('Relatório gerado em PDF (demonstração)')">Baixar relatório em PDF</button></div></div></section>
+
+<section class="screen" data-name="Transações"><div class="top"><div><h2>Histórico de transações</h2><p class="muted">Todas as movimentações financeiras.</p></div></div>
+<div class="toolbar"><input placeholder="⌕ Buscar transação..." oninput="filterRows(this,'txBody')"><select><option>Todos os tipos</option><option>Receitas</option><option>Despesas</option></select></div>
+<div class="card"><table><tr><th>Descrição</th><th>Data</th><th>Forma</th><th>Valor</th></tr><tbody id="txBody">
+<tr><td>Venda #1284 — Maria Silva</td><td>Hoje, 14:32</td><td>Pix</td><td><strong style="color:#16a34a">+ R$ 349,90</strong></td></tr>
+<tr><td>Compra de mercadorias</td><td>Hoje, 11:05</td><td>Boleto</td><td><strong style="color:#dc2626">− R$ 2.480,00</strong></td></tr>
+<tr><td>Venda #1283 — João Pereira</td><td>Ontem, 17:48</td><td>Cartão</td><td><strong style="color:#16a34a">+ R$ 189,90</strong></td></tr>
+<tr><td>Aluguel da loja</td><td>10/12/2026</td><td>Transferência</td><td><strong style="color:#dc2626">− R$ 3.500,00</strong></td></tr>
+<tr><td>Venda #1280 — Ana Costa</td><td>10/12/2026</td><td>Pix</td><td><strong style="color:#16a34a">+ R$ 529,70</strong></td></tr></tbody></table></div></section>
+
+<section class="screen" data-name="Notificações"><h2>Notificações e alertas</h2><p class="muted">O que precisa da sua atenção agora.</p>
+<div class="alert"><span style="font-size:24px">⚠️</span><div><strong>Estoque baixo: Tênis Urbano</strong><div class="small">Restam apenas 4 unidades. Considere fazer um novo pedido.</div></div><button class="btn sm" style="margin-left:auto" onclick="go(4)">Ver estoque</button></div>
+<div class="alert"><span style="font-size:24px">🧾</span><div><strong>Conta a vencer: energia elétrica</strong><div class="small">R$ 680,00 vence em 18/12/2026.</div></div><button class="btn ghost sm" style="margin-left:auto" onclick="go(7)">Ver despesas</button></div>
+<div class="alert green"><span style="font-size:24px">🎉</span><div><strong>Meta de vendas atingida!</strong><div class="small">A loja superou R$ 80 mil de faturamento em dezembro.</div></div></div>
+<div class="alert blue"><span style="font-size:24px">📦</span><div><strong>Pedido do fornecedor a caminho</strong><div class="small">ImportaTech: entrega prevista para 17/12/2026.</div></div></div></section>
+
+<section class="screen" data-name="Configurações"><h2>Configurações da empresa</h2><p class="muted">Dados da loja, usuários e preferências.</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">Dados da empresa</h3>
+<label>Nome da empresa</label><input value="Loja da Ana"><label>CNPJ (fictício)</label><input value="12.345.678/0001-90">
+<label>E-mail comercial</label><input value="contato@lojadaana.com.br"><label>Cidade / UF</label><input value="Paulínia / SP">
+<button class="btn" style="margin-top:18px" onclick="toast('Configurações salvas!')">Salvar alterações</button></div>
+<div><div class="card"><h3 style="margin-top:0">Usuários e permissões</h3>
+<table><tr><td><strong>Nicolas Barbosa</strong><div class="small">Administrador</div></td><td><span class="tag ok">Ativo</span></td></tr>
+<tr><td><strong>Ana Souza</strong><div class="small">Vendas e estoque</div></td><td><span class="tag ok">Ativo</span></td></tr>
+<tr><td><strong>Pedro Alves</strong><div class="small">Financeiro</div></td><td><span class="tag info">Convite enviado</span></td></tr></table></div>
+<div class="card"><h3 style="margin-top:0">Preferências</h3>
+<label><input type="checkbox" checked style="width:auto"> Alertas de estoque baixo</label>
+<label><input type="checkbox" checked style="width:auto"> Resumo financeiro semanal por e-mail</label>
+<label><input type="checkbox" style="width:auto"> Modo escuro (em breve)</label></div></div></div></section>
+</main></div>
+<div style="max-width:1240px;margin:0 auto 50px;padding:0 22px"><a href="index.html" style="font-weight:800;color:#0b2447">← Voltar ao portfólio</a></div>
+<div class="toast" id="toast"></div>
+<script>
+let products=[
+{n:'Camiseta básica',c:'Roupas',p:79.9,s:148},{n:'Tênis Urbano',c:'Calçados',p:299.9,s:4},
+{n:'Bolsa de couro',c:'Acessórios',p:459.9,s:22},{n:'Fone bluetooth',c:'Eletrônicos',p:349,s:9},
+{n:'Calça jeans',c:'Roupas',p:189.9,s:67},{n:'Relógio digital',c:'Acessórios',p:249.9,s:3}];
+const sales=[
+{id:'#1284',cli:'Maria Silva',d:'Hoje, 14:32',pay:'Pix',st:'Pago',v:349.9},
+{id:'#1283',cli:'João Pereira',d:'Ontem, 17:48',pay:'Cartão',st:'Pago',v:189.9},
+{id:'#1282',cli:'Ana Costa',d:'Ontem, 15:10',pay:'Boleto',st:'Pendente',v:529.7},
+{id:'#1281',cli:'Carlos Lima',d:'12/12/2026',pay:'Pix',st:'Pago',v:249.9},
+{id:'#1280',cli:'Maria Silva',d:'12/12/2026',pay:'Cartão',st:'Cancelado',v:119.9}];
+let editing=-1;
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const screens=[...document.querySelectorAll('.screen')],icons=['🔐','📊','🛍️','📦','🏬','👥','🚚','💸','📈','🧾','🔔','⚙️'];
+document.getElementById('nav').innerHTML=screens.map((s,i)=>`<button onclick="go(${i})">${icons[i]} ${s.dataset.name}</button>`).join('');
+function go(i){screens.forEach((s,j)=>s.classList.toggle('on',i===j));document.querySelectorAll('#nav button').forEach((b,j)=>b.classList.toggle('on',i===j));window.scrollTo({top:document.querySelector('.app').offsetTop-10,behavior:'smooth'})}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3000)}
+function login(){const e=document.getElementById('loginEmail'),p=document.getElementById('loginPass'),m=document.getElementById('loginMsg');
+const ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.value)&&p.value.length>=6;
+e.classList.toggle('invalid',!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.value));p.classList.toggle('invalid',p.value.length<6);
+if(!ok){m.textContent='Verifique o e-mail e a senha (mínimo de 6 caracteres).';m.style.color='#dc2626';return}
+m.textContent='';toast('Login realizado. Bem-vindo!');go(1)}
+function stockTag(s){return s<=5?'<span class="tag bad">Crítico</span>':s<=15?'<span class="tag warn">Baixo</span>':'<span class="tag ok">Saudável</span>'}
+function renderProducts(){const q=(document.getElementById('prodSearch').value||'').toLowerCase();
+document.getElementById('prodBody').innerHTML=products.map((p,i)=>({p,i})).filter(x=>x.p.n.toLowerCase().includes(q)).map(({p,i})=>
+`<tr><td><strong>${p.n}</strong><div class="small">${p.c}</div></td><td>${money(p.p)}</td><td>${p.s} un. ${stockTag(p.s)}</td>
+<td><button class="btn ghost sm" onclick="editProduct(${i})">Editar</button> <button class="btn danger sm" onclick="deleteProduct(${i})">Excluir</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">Nenhum produto encontrado.</td></tr>';
+document.getElementById('stockBody').innerHTML=products.map(p=>`<tr><td><strong>${p.n}</strong></td><td>${p.c}</td><td>${p.s} unidades</td>
+<td style="min-width:140px"><div class="progress"><i style="width:${Math.min(100,p.s)}%;background:${p.s<=5?'#dc2626':p.s<=15?'#f59e0b':'#22c55e'}"></i></div></td><td>${stockTag(p.s)}</td></tr>`).join('');
+document.getElementById('lowStock').innerHTML=products.filter(p=>p.s<=15).map(p=>`<div class="row" style="padding:10px 0;border-bottom:1px solid #f1f5f9"><span><strong>${p.n}</strong></span>${stockTag(p.s)}<span class="small">${p.s} un.</span></div>`).join('');
+document.getElementById('stockTotal').textContent=products.reduce((a,p)=>a+p.s,0);
+document.getElementById('stockKinds').textContent=products.length;
+document.getElementById('stockAlerts').textContent=products.filter(p=>p.s<=15).length}
+function saveProduct(){const n=document.getElementById('prodName'),pr=document.getElementById('prodPrice'),m=document.getElementById('prodMsg');
+const ok=n.value.trim().length>=3&&+pr.value>0;n.classList.toggle('invalid',n.value.trim().length<3);pr.classList.toggle('invalid',!(+pr.value>0));
+if(!ok){m.textContent='Preencha nome (mín. 3 letras) e preço válido.';m.style.color='#dc2626';return}m.textContent='';
+const data={n:n.value.trim(),c:document.getElementById('prodCat').value,p:+pr.value,s:+document.getElementById('prodStock').value||0};
+if(editing>=0){products[editing]=data;toast('Produto atualizado!');editing=-1;document.getElementById('formTitle').textContent='Cadastrar produto'}
+else{products.unshift(data);toast('Produto cadastrado!')}
+n.value='';pr.value='';renderProducts()}
+function editProduct(i){editing=i;const p=products[i];document.getElementById('formTitle').textContent='Editar produto';
+document.getElementById('prodName').value=p.n;document.getElementById('prodCat').value=p.c;
+document.getElementById('prodPrice').value=p.p;document.getElementById('prodStock').value=p.s;document.getElementById('prodName').focus()}
+function deleteProduct(i){const name=products[i].n;products.splice(i,1);renderProducts();toast('“'+name+'” excluído (demonstração)')}
+function renderSales(){const q=(document.getElementById('saleSearch').value||'').toLowerCase(),f=document.getElementById('saleFilter').value;
+const tag=st=>st==='Pago'?'<span class="tag ok">Pago</span>':st==='Pendente'?'<span class="tag warn">Pendente</span>':'<span class="tag bad">Cancelado</span>';
+document.getElementById('salesBody').innerHTML=sales.filter(s=>(!f||s.st===f)&&(s.cli+' '+s.id).toLowerCase().includes(q))
+.map(s=>`<tr><td><strong>${s.id}</strong></td><td>${s.cli}</td><td>${s.d}</td><td>${s.pay}</td><td>${tag(s.st)}</td><td><strong>${money(s.v)}</strong></td></tr>`).join('')||'<tr><td colspan="6" class="muted">Nenhuma venda encontrada.</td></tr>'}
+function filterRows(input,id){const q=input.value.toLowerCase();document.querySelectorAll('#'+id+' tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')}
+renderProducts();renderSales();go(0);
+</script></body></html>
