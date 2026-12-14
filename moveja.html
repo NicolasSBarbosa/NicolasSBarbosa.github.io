@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MoveJá — Protótipo UX/UI de Nicolas Barbosa</title>
+<meta name="description" content="Protótipo interativo do MoveJá, aplicativo de transporte público e mobilidade urbana. Projeto conceitual de estudo em UX/UI por Nicolas Barbosa.">
+<style>
+:root{--ink:#1b1748;--muted:#7a7f8c;--line:#e8e7f2;--purple:#4b3df5;--lilac:#eef0ff;--bg:#eef0ff;--yellow:#ffc400;--green:#18b957;--red:#e63329;--orange:#f2620f}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.layout{max-width:1120px;margin:auto;padding:44px 24px 64px;display:grid;grid-template-columns:1fr 392px;gap:56px;align-items:start}
+.eyebrow{color:var(--purple);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(40px,5.5vw,62px);line-height:1.02;letter-spacing:-.035em;margin:16px 0}
+.intro p{color:#66707c;font-size:17px;line-height:1.65;max-width:540px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:650;font-size:13px}
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:540px}
+.screens button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:14px;font-weight:650;cursor:pointer;color:var(--ink)}
+.screens button:hover,.screens button.on{border-color:var(--purple);color:var(--purple)}
+.back{display:inline-block;margin-top:24px;font-weight:750;color:var(--purple);text-decoration:none}
+.note{font-size:13px;color:var(--muted)}
+.phone{width:392px;max-width:100%;height:812px;background:#fff;border:1px solid #dddaf5;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 34px 80px rgba(43,32,140,.18);margin:auto}
+.screen{position:absolute;inset:0;padding:24px 22px 104px;overflow-y:auto;display:none;background:#fff;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}.screen.on{display:block}
+.status{display:flex;justify-content:space-between;font-size:12px;font-weight:750;margin-bottom:20px}
+h2{font-size:22px;letter-spacing:-.025em;margin:6px 0}h3{font-size:15px;margin:20px 0 10px}
+.muted{color:var(--muted);line-height:1.55;font-size:13.5px}.small{font-size:12px;color:var(--muted);line-height:1.5}
+.btn{display:block;width:100%;border:0;border-radius:13px;padding:14px;background:var(--purple);color:#fff;font:inherit;font-size:14px;font-weight:750;cursor:pointer;text-align:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);margin-top:10px}
+label{font-size:12px;font-weight:750;display:block;margin:18px 0 7px}
+input{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
+input:focus{border-color:var(--purple)}
+.pinwrap{text-align:center;margin:38px 0 8px}
+.logo{font-size:31px;font-weight:850;letter-spacing:-.03em;color:var(--purple);text-align:center}
+.tagline{text-align:center;color:var(--muted);font-size:13.5px;margin-top:6px}
+.loadbar{height:6px;background:var(--lilac);border-radius:99px;margin:26px 44px 44px;overflow:hidden}.loadbar i{display:block;height:100%;width:58%;background:var(--purple);border-radius:99px}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.head h2{margin:0}.pill{background:var(--purple);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:12.5px;font-weight:750;cursor:pointer}
+.hours{background:var(--lilac);border-radius:999px;padding:10px 15px;display:flex;justify-content:space-between;font-size:12px;margin-bottom:14px}
+.hours b{color:var(--purple)}
+.map{border-radius:18px;overflow:hidden;position:relative;background:#e9edf3}
+.map svg{display:block;width:100%;height:auto}
+.route-card{position:absolute;left:14px;right:14px;top:14px;background:#fff;border-radius:15px;padding:13px 15px;box-shadow:0 10px 26px rgba(27,23,72,.16)}
+.route-row{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;padding:4px 0}
+.route-row+.route-row{border-top:1px solid #f0eff7}
+.dot{width:19px;height:19px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:850}
+.dot.a{background:var(--purple)}.dot.b{background:var(--yellow);color:var(--ink)}
+.swap{margin-left:auto;width:30px;height:30px;border-radius:50%;border:0;background:var(--purple);color:#fff;cursor:pointer;font-size:14px;flex:none}
+.sheet{border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;background:#fff}
+.sheet:before{content:"";display:block;width:38px;height:4px;border-radius:99px;background:#e3e2ee;margin:-6px auto 14px}
+.linebadge{width:46px;height:46px;border-radius:13px;background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:850;font-size:16px;flex:none}
+.linebadge.r{background:var(--red)}.linebadge.g{background:var(--green)}.linebadge.o{background:var(--orange)}
+.card{border:1px solid var(--line);border-radius:16px;padding:15px 16px;background:#fff;margin-bottom:11px;width:100%;text-align:left;font:inherit;color:var(--ink)}
+button.card{cursor:pointer}.rowflex{display:flex;align-items:center;gap:13px}
+.card b{font-size:13.5px}.card .small{margin-top:2px}
+.eta{margin-left:auto;font-weight:850;font-size:13px;color:var(--purple);white-space:nowrap}
+.eta.r{color:var(--red)}.eta.g{color:var(--green)}.eta.o{color:var(--orange)}
+.best{color:var(--green);font-size:11px;font-weight:850;margin-left:5px}
+.section{font-size:11px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:22px 0 11px}
+.seg{display:flex;gap:8px;margin:14px 0 18px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stops{margin-top:6px}
+.stop{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:13px;font-weight:650}
+.stop time{margin-left:auto;color:var(--muted);font-size:12px;font-weight:600}
+.stop .pt{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--purple);background:#fff;flex:none;margin-left:2px}
+.stop.done .pt{background:var(--purple)}
+.progress{height:7px;background:#eceaf6;border-radius:99px;overflow:hidden;margin:13px 0}
+.progress i{display:block;height:100%;background:var(--purple);border-radius:99px;transition:width .6s}
+.lot{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.lot b{color:var(--green)}
+.qrcard{background:var(--ink);border-radius:22px;padding:26px;text-align:center;color:#fff;margin:20px 0}
+.qrcard .saldo{color:var(--yellow);font-weight:850;font-size:13px;margin:6px 0 18px}
+.qr{width:168px;height:168px;background:#fff;border-radius:16px;margin:auto;padding:14px;display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+.qr i{background:transparent;border-radius:2px}.qr i.f{background:var(--ink)}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.amounts button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:16px 0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;color:var(--ink)}
+.amounts button.on{border-color:var(--purple);background:var(--lilac);color:var(--purple)}
+.pay{border:1px solid var(--line);border-radius:15px;padding:15px 16px;margin-bottom:11px;width:100%;text-align:left;background:#fff;font:inherit;color:var(--ink);cursor:pointer}
+.pay.on{border-color:var(--purple);background:var(--lilac)}
+.alert{display:flex;gap:13px;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:11px;background:#fff}
+.alert .ic{width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:850;font-size:13px;flex:none}
+.menu button{display:flex;width:100%;justify-content:space-between;border:1px solid var(--line);background:#fff;border-radius:13px;padding:15px 16px;margin-bottom:9px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.profile{border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center;margin:16px 0 6px}
+.avatar{width:62px;height:62px;border-radius:50%;background:var(--lilac);border:1.5px solid var(--purple);color:var(--purple);display:grid;place-items:center;font-size:24px;font-weight:850;margin:0 auto 11px}
+.nav{position:absolute;left:14px;right:14px;bottom:16px;background:var(--ink);border-radius:26px;padding:7px;display:flex;z-index:5;box-shadow:0 14px 34px rgba(27,23,72,.32)}
+.nav.hide{display:none}
+.nav button{flex:1;border:0;background:transparent;color:#b9b6d9;border-radius:20px;padding:7px 2px 6px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button svg{width:20px;height:20px;display:block}
+.nav button span{font-size:10.5px;font-weight:650;letter-spacing:.01em;line-height:1}
+.nav button.on{background:var(--purple);color:#fff}
+.toast{position:absolute;left:22px;right:22px;bottom:92px;background:var(--ink);color:#fff;border-radius:13px;padding:13px 16px;font-size:13px;font-weight:650;text-align:center;opacity:0;pointer-events:none;transition:.25s;z-index:6}
+.toast.show{opacity:1}
+@media(max-width:860px){.layout{grid-template-columns:1fr;padding-top:28px}.intro{order:2}.phone{height:min(812px,calc(100vh - 40px))}}
+</style></head>
+<body><main class="layout">
+<section class="intro">
+<div class="eyebrow">MoveJá · UX/UI Mobile</div>
+<h1>Nunca mais<br>perca seu ônibus</h1>
+<p>Transporte público com mapa ao vivo, linhas coloridas, horários claros e cartão no celular. Navegue pelas 12 telas clicáveis no aparelho ao lado: busque paradas, acompanhe o ônibus e recarregue o saldo.</p>
+<div class="chips"><span class="chip">12 telas</span><span class="chip">Mobile</span><span class="chip">Projeto conceitual de estudo</span></div>
+<div class="screens" id="screenList"></div>
+<a class="back" href="index.html">← Voltar ao portfólio</a>
+<p class="note">Projeto conceitual de estudo em UX/UI, sem cliente e sem métricas reais. Linhas, horários e valores fictícios.</p>
+</section>
+
+<section class="phone" aria-label="Protótipo interativo do MoveJá">
+<!-- 01 Abertura -->
+<div class="screen" data-name="01 · Abertura"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div class="pinwrap"><svg width="150" height="190" viewBox="0 0 150 190" aria-hidden="true"><path d="M75 188C75 188 8 104 8 66a67 67 0 1 1 134 0c0 38-67 122-67 122Z" fill="#4b3df5"/><circle cx="75" cy="66" r="46" fill="#fff"/><rect x="48" y="44" width="54" height="42" rx="11" fill="none" stroke="#4b3df5" stroke-width="7"/><rect x="57" y="52" width="36" height="15" rx="4" fill="#cfe9f7"/><circle cx="60" cy="79" r="5" fill="#ffc400"/><circle cx="90" cy="79" r="5" fill="#ffc400"/><circle cx="60" cy="89" r="5" fill="#1b1748"/><circle cx="90" cy="89" r="5" fill="#1b1748"/></svg></div>
+<div class="logo">MoveJá</div><div class="tagline">Nunca mais perca seu ônibus</div>
+<div class="loadbar"><i></i></div>
+<button class="btn" onclick="go(2)">Começar agora</button>
+<button class="btn ghost" onclick="go(1)">Já tenho conta</button></div>
+
+<!-- 02 Login -->
+<div class="screen" data-name="02 · Login"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<h2>Bem-vindo ao MoveJá</h2><p class="muted">Entre para acompanhar ônibus, saldo e alertas das suas linhas.</p>
+<label for="cel">Celular</label><input id="cel" value="(19) 99999-0000" inputmode="tel">
+<label for="cod">Código</label><input id="cod" value="••••" inputmode="numeric">
+<div style="height:34px"></div>
+<button class="btn" onclick="go(2);toast('Bem-vindo de volta, Nicolas!')">Continuar</button>
+<button class="btn ghost" onclick="go(2);toast('Bem-vindo de volta, Nicolas!')">Continuar com Google</button></div>
+
+<!-- 03 Início -->
+<div class="screen" data-name="03 · Início"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div class="head"><h2>Olá, Nicolas</h2><button class="pill" onclick="go(7)">Entrar</button></div>
+<div class="hours"><span>Horário de operação hoje</span><b>05:00 – 23:40</b></div>
+<div class="map" data-map="home">
+<div class="route-card">
+<div class="route-row"><span class="dot a">↑</span><span id="origin">Terminal Central</span><button class="swap" onclick="swapRoute()" aria-label="Inverter origem e destino">⇅</button></div>
+<div class="route-row"><span class="dot b">●</span><span id="dest" style="color:var(--muted);font-weight:600">Para onde você vai?</span></div>
+</div></div>
+<div class="sheet"><div class="rowflex"><span class="linebadge">01</span><div><b style="font-size:14px">Linha 101 · Centro</b><span class="best">Rota melhor</span><div class="small">7 min · próximo às 14:34</div></div></div>
+<button class="btn" style="margin-top:16px" onclick="go(3)">Buscar parada</button></div></div>
+
+<!-- 04 Buscar parada -->
+<div class="screen" data-name="04 · Buscar parada"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<h2>Buscar parada</h2>
+<div class="card" style="margin-top:16px">
+<div class="route-row"><span class="dot a">↑</span>Terminal Central</div>
+<div class="route-row"><span class="dot b">●</span>Shopping Ibirapuera</div></div>
+<label for="busca">Filtrar paradas próximas</label>
+<input id="busca" placeholder="Ex.: Av. Paulista, rodoviária…" oninput="filterStops(this.value)">
+<div class="section">Paradas próximas</div>
+<div id="stopList">
+<button class="card rowflex stopitem" onclick="go(4)"><span class="linebadge" style="width:38px;height:38px;font-size:15px">🚌</span><span><b>Av. Paulista</b><div class="small">Linhas 101, 204, 312</div></span><span class="eta">180 m</span></button>
+<button class="card rowflex stopitem" onclick="go(4)"><span class="linebadge" style="width:38px;height:38px;font-size:15px">🚌</span><span><b>Praça Central</b><div class="small">Linhas 101, 118</div></span><span class="eta">350 m</span></button>
+<button class="card rowflex stopitem" onclick="go(4)"><span class="linebadge" style="width:38px;height:38px;font-size:15px">🚌</span><span><b>Rodoviária</b><div class="small">Linhas 204, 405</div></span><span class="eta">600 m</span></button>
+</div>
+<p class="small" id="noStop" style="display:none">Nenhuma parada com esse nome por perto.</p>
+<button class="btn" onclick="go(4)">Ver rotas</button></div>
+
+<!-- 05 Linhas -->
+<div class="screen" data-name="05 · Linhas"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<h2>Linhas</h2>
+<div class="seg" id="lineSeg">
+<button class="on" onclick="filterLines(this,'todas')">Todas</button>
+<button onclick="filterLines(this,'fav')">Favoritas</button>
+<button onclick="filterLines(this,'noturna')">Noturnas</button></div>
+<div id="lineList">
+<button class="card rowflex lineitem" data-cat="fav" onclick="openLine('101','Centro ↔ Terminal','var(--purple)')"><span class="linebadge">101</span><span><b>Centro ↔ Terminal</b><div class="small">a cada 12 min</div></span><span class="eta">7 min</span></button>
+<button class="card rowflex lineitem" data-cat="fav" onclick="openLine('204','Pinheiros ↔ Paulista','var(--red)')"><span class="linebadge r">204</span><span><b>Pinheiros ↔ Paulista</b><div class="small">a cada 20 min</div></span><span class="eta r">14 min</span></button>
+<button class="card rowflex lineitem" data-cat="noturna" onclick="openLine('312','Jardim América','var(--green)')"><span class="linebadge g">312</span><span><b>Jardim América</b><div class="small">a cada 25 min</div></span><span class="eta g">22 min</span></button>
+<button class="card rowflex lineitem" data-cat="noturna" onclick="openLine('118','Universidade','var(--orange)')"><span class="linebadge o">118</span><span><b>Universidade</b><div class="small">a cada 15 min</div></span><span class="eta o">9 min</span></button>
+</div>
+<p class="small" id="noLine" style="display:none">Nenhuma linha nessa categoria agora.</p></div>
+
+<!-- 06 Detalhes da linha -->
+<div class="screen" data-name="06 · Detalhes da linha"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div class="map" data-map="detail"></div>
+<div class="sheet">
+<div class="rowflex"><span class="linebadge" id="detailBadge">101</span><div><b style="font-size:14px" id="detailName">Centro ↔ Terminal</b><div class="small" style="color:var(--green);font-weight:750">⚡ Rota melhor · 7 min</div></div></div>
+<div class="stops">
+<div class="stop done"><span class="pt"></span>Terminal Central<time>14:27</time></div>
+<div class="stop done"><span class="pt"></span>Av. Paulista<time>14:34</time></div>
+<div class="stop"><span class="pt"></span>Praça Central<time>14:41</time></div>
+<div class="stop"><span class="pt"></span>Shopping Ibirapuera<time>14:52</time></div>
+</div></div>
+<button class="btn" style="margin-top:14px" onclick="go(6)">Acompanhar ônibus</button></div>
+
+<!-- 07 Ônibus ao vivo -->
+<div class="screen" data-name="07 · Ônibus ao vivo"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div class="map" data-map="live">
+<div class="route-card"><b style="font-size:13.5px">Linha 101 · Centro</b><div class="small">Próxima parada: Av. Paulista</div></div></div>
+<div class="sheet">
+<b style="font-size:15px">Chegando em <span id="etaMin">7</span> minutos</b>
+<div class="small" style="margin-top:3px">Ônibus 2045 · lotação baixa</div>
+<div class="progress"><i id="etaBar" style="width:64%"></i></div>
+<div class="lot"><span>Lotação</span><b>●●○○ Baixa</b></div></div>
+<button class="btn" id="alertBtn" style="margin-top:14px" onclick="toggleAlert()">Avisar quando chegar</button></div>
+
+<!-- 08 Embarque -->
+<div class="screen" data-name="08 · Embarque"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<h2>Embarque</h2><p class="muted">Mostre o código na catraca</p>
+<div class="qrcard"><b>Cartão MoveJá</b><div class="saldo">Saldo <span class="saldoVal">R$ 42,50</span></div>
+<div class="qr" id="qr" aria-label="Código de embarque demonstrativo"></div></div>
+<button class="btn" onclick="go(8)">Recarregar saldo</button>
+<button class="btn ghost" onclick="toast('Pagamento com Pix demonstrativo')">Pagar com Pix</button></div>
+
+<!-- 09 Recarga -->
+<div class="screen" data-name="09 · Recarga"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<h2>Recarga</h2><p class="muted">Saldo atual: <span class="saldoVal">R$ 42,50</span></p>
+<div class="amounts" id="amounts">
+<button onclick="pickAmount(this,20)">R$ 20</button>
+<button class="on" onclick="pickAmount(this,50)">R$ 50</button>
+<button onclick="pickAmount(this,100)">R$ 100</button></div>
+<div class="section">Forma de pagamento</div>
+<button class="pay on" onclick="pickPay(this)"><b style="font-size:13.5px">Pix</b><div class="small">Aprovação imediata</div></button>
+<button class="pay" onclick="pickPay(this)"><b style="font-size:13.5px">Cartão de crédito</b><div class="small">Até 3x sem juros</div></button>
+<button class="btn" id="rechargeBtn" style="margin-top:8px" onclick="recharge()">Recarregar R$ 50</button></div>
+
+<!-- 10 Alertas -->
+<div class="screen" data-name="10 · Alertas"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<h2>Alertas</h2><p class="muted" style="margin-bottom:20px">Avisos das suas linhas</p>
+<div class="alert"><span class="ic" style="background:var(--orange)">!</span><div><b style="font-size:13.5px">Linha 101 atrasada</b><div class="small">Trânsito na Av. Paulista · +6 min</div></div></div>
+<div class="alert"><span class="ic" style="background:var(--green)">!</span><div><b style="font-size:13.5px">Ônibus chegando</b><div class="small">Linha 101 a 7 minutos da sua parada</div></div></div>
+<div class="alert"><span class="ic" style="background:var(--red)">!</span><div><b style="font-size:13.5px">Saldo baixo</b><div class="small">Recarregue para não ficar sem embarque</div></div></div>
+<button class="btn" onclick="go(8)">Recarregar agora</button></div>
+
+<!-- 11 Histórico -->
+<div class="screen" data-name="11 · Histórico"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<h2>Histórico</h2><p class="muted" style="margin-bottom:20px">Suas viagens recentes</p>
+<div class="card rowflex"><span class="linebadge">101</span><span><b>Centro → Shopping</b><div class="small">Hoje · 14:14</div></span><span class="eta" style="color:var(--ink)">R$ 5,50</span></div>
+<div class="card rowflex"><span class="linebadge r">204</span><span><b>Pinheiros → Paulista</b><div class="small">12 dez · 06:40</div></span><span class="eta" style="color:var(--ink)">R$ 7,20</span></div>
+<div class="card rowflex"><span class="linebadge">101</span><span><b>Terminal → Centro</b><div class="small">10 dez · 19:05</div></span><span class="eta" style="color:var(--ink)">R$ 5,50</span></div></div>
+
+<!-- 12 Perfil -->
+<div class="screen" data-name="12 · Perfil"><div class="status"><span>9:41</span><span>Wi-Fi ▰</span></div>
+<div class="head"><h2>Olá, Nicolas</h2><span aria-hidden="true">⚙</span></div>
+<div class="profile"><div class="avatar">N</div><b>Nicolas Barbosa</b><div class="small" style="margin-top:4px">Saldo <span class="saldoVal">R$ 42,50</span></div></div>
+<div class="section">Minha conta</div>
+<div class="menu">
+<button onclick="go(7)">Cartão e saldo <span>›</span></button>
+<button onclick="go(4)">Linhas favoritas <span>›</span></button>
+<button onclick="go(9)">Alertas <span>›</span></button>
+<button onclick="go(10)">Histórico de viagens <span>›</span></button>
+<button onclick="toast('Central de ajuda demonstrativa')">Ajuda <span>›</span></button>
+</div></div>
+
+<nav class="nav hide" id="nav" aria-label="Navegação do protótipo">
+<button data-nav="0" onclick="go(2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Início</span></button>
+<button data-nav="1" onclick="go(4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Linhas</span></button>
+<button data-nav="2" onclick="go(7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg><span>Cartão</span></button>
+<button data-nav="3" onclick="go(11)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg><span>Perfil</span></button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+</section>
+</main>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+const sections=[-1,-1,0,0,1,1,1,2,2,0,1,3];
+const list=document.getElementById('screenList');
+screens.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.name;b.onclick=()=>go(i);list.appendChild(b)});
+function go(i){
+  screens.forEach((s,j)=>s.classList.toggle('on',j===i));
+  [...list.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+  const nav=document.getElementById('nav');
+  nav.classList.toggle('hide',sections[i]<0);
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',+b.dataset.nav===sections[i]));
+  screens[i].scrollTop=0;
+}
+let toastTimer;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+/* Mapa vivo: rio, lago, parques, quarteirões e linhas coloridas */
+function mapSVG(kind){
+  const blocks=[];
+  const tones=['#eef1f6','#e7ecf3','#f2f0e9','#eaf3ec'];
+  for(let r=0;r<6;r++)for(let c=0;c<6;c++){
+    blocks.push('<rect x="'+(c*58+4)+'" y="'+(r*58+4)+'" width="50" height="50" rx="5" fill="'+tones[(r*6+c)%4]+'"/>');
+  }
+  const parks='<rect x="4" y="4" width="108" height="108" rx="8" fill="#d9f2df"/><rect x="120" y="4" width="50" height="50" rx="8" fill="#d9f2df"/><circle cx="262" cy="82" r="42" fill="#a8e6f0"/><path d="M238 348 348 238v110Z" fill="#fbe3e1"/><path d="M0 300 58 348H0Z" fill="#fdf3c4"/>';
+  const river='<path d="M34 -6 C52 70 26 130 44 196 C58 248 40 300 62 354" fill="none" stroke="#8fc7f2" stroke-width="15" stroke-linecap="round"/><path d="M34 -6 C52 70 26 130 44 196 C58 248 40 300 62 354" fill="none" stroke="#bfe0f8" stroke-width="5" stroke-linecap="round"/>';
+  const blue='<path d="M62 292 V178 H150 V92" fill="none" stroke="#4b3df5" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>';
+  const red='<path d="M76 292 H238 V118 L300 76" fill="none" stroke="#e63329" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>';
+  const stop=(x,y,c)=>'<rect x="'+(x-7)+'" y="'+(y-7)+'" width="14" height="14" rx="4" fill="#fff" stroke="'+c+'" stroke-width="3.5"/>';
+  const stops=stop(62,292,'#4b3df5')+stop(62,178,'#4b3df5')+stop(150,178,'#4b3df5')+stop(76,292,'#e63329')+stop(238,292,'#e63329')+stop(238,118,'#e63329');
+  const bus='<g transform="translate(196 158)"><rect x="-21" y="-17" width="42" height="34" rx="10" fill="#4b3df5"/><rect x="-14" y="-10" width="28" height="12" rx="4" fill="#cfe9f7"/><circle cx="-11" cy="9" r="4" fill="#ffc400"/><circle cx="11" cy="9" r="4" fill="#ffc400"/><circle cx="-11" cy="19" r="4.5" fill="#1b1748"/><circle cx="11" cy="19" r="4.5" fill="#1b1748"/></g>';
+  let inner=blocks.join('')+parks+river;
+  if(kind==='home') inner+=blue+red+stops;
+  if(kind==='detail') inner+='<path d="M62 292 V178 H150 V92 H300" fill="none" stroke="#4b3df5" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'+stop(62,292,'#4b3df5')+stop(62,178,'#4b3df5')+stop(150,178,'#4b3df5')+stop(150,92,'#4b3df5')+stop(300,92,'#4b3df5');
+  if(kind==='live') inner+='<path d="M62 292 V178 H196 V60" fill="none" stroke="#4b3df5" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'+stop(62,292,'#4b3df5')+stop(62,178,'#4b3df5')+bus;
+  return '<svg viewBox="0 0 348 348" role="img" aria-label="Mapa com linhas de ônibus coloridas">'+inner+'</svg>';
+}
+document.querySelectorAll('[data-map]').forEach(el=>{el.insertAdjacentHTML('afterbegin',mapSVG(el.dataset.map))});
+/* QR demonstrativo */
+(function(){const qr=document.getElementById('qr');let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+for(let i=0;i<81;i++){const c=document.createElement('i');const x=i%9,y=(i/9)|0;
+const corner=(x<3&&y<3)||(x>5&&y<3)||(x<3&&y>5);
+if(corner?(x%2===0||y%2===0):rnd()>.52)c.className='f';qr.appendChild(c)}})();
+function swapRoute(){
+  const o=document.getElementById('origin'),d=document.getElementById('dest');
+  const a=o.textContent;o.textContent=d.textContent==='Para onde você vai?'?'Shopping Ibirapuera':d.textContent;
+  d.textContent=a;d.style.color='var(--ink)';d.style.fontWeight='650';
+  toast('Origem e destino invertidos');
+}
+function filterStops(q){
+  q=q.trim().toLowerCase();let visible=0;
+  document.querySelectorAll('.stopitem').forEach(el=>{
+    const show=!q||el.textContent.toLowerCase().includes(q);
+    el.style.display=show?'flex':'none';if(show)visible++;
+  });
+  document.getElementById('noStop').style.display=visible?'none':'block';
+}
+function filterLines(btn,cat){
+  document.querySelectorAll('#lineSeg button').forEach(b=>b.classList.toggle('on',b===btn));
+  let visible=0;
+  document.querySelectorAll('.lineitem').forEach(el=>{
+    const show=cat==='todas'||el.dataset.cat===cat;
+    el.style.display=show?'flex':'none';if(show)visible++;
+  });
+  document.getElementById('noLine').style.display=visible?'none':'block';
+}
+function openLine(num,name,color){
+  const badge=document.getElementById('detailBadge');
+  badge.textContent=num;badge.style.background=color;
+  document.getElementById('detailName').textContent=name;
+  go(5);
+}
+let alertOn=false;
+function toggleAlert(){
+  alertOn=!alertOn;
+  document.getElementById('alertBtn').textContent=alertOn?'Alerta ativado ✓':'Avisar quando chegar';
+  toast(alertOn?'Te avisamos quando o ônibus estiver chegando':'Alerta desligado');
+}
+let saldo=42.50,amount=50;
+const fmt=v=>'R$ '+v.toFixed(2).replace('.',',');
+function pickAmount(btn,v){
+  amount=v;
+  document.querySelectorAll('#amounts button').forEach(b=>b.classList.toggle('on',b===btn));
+  document.getElementById('rechargeBtn').textContent='Recarregar R$ '+v;
+}
+function pickPay(btn){document.querySelectorAll('.pay').forEach(b=>b.classList.toggle('on',b===btn))}
+function recharge(){
+  saldo+=amount;
+  document.querySelectorAll('.saldoVal').forEach(el=>el.textContent=fmt(saldo));
+  go(7);toast('Recarga de '+fmt(amount)+' confirmada. Saldo: '+fmt(saldo));
+}
+go(0);
+</script>
+</body></html>
