@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillUp — Protótipo UX/UI de Nicolas Barbosa</title>
+<meta name="description" content="Protótipo interativo de alta fidelidade do SkillUp, app de idiomas e habilidades com metas diárias, desafios e conquistas.">
+<style>
+:root{--green:#22c55e;--dark:#0f2040;--blue:#2563eb;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(800px 500px at 12% 0,#bbf7d0,transparent 60%),radial-gradient(800px 500px at 92% 100%,#bfdbfe,transparent 55%),#f0fdf4;color:var(--ink)}
+.layout{max-width:1180px;margin:0 auto;padding:36px 22px 60px;display:grid;grid-template-columns:1fr 400px;gap:48px;align-items:start}
+.intro{padding-top:36px}.eyebrow{color:#15803d;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(42px,6vw,68px);line-height:.98;letter-spacing:-.04em;margin:16px 0}h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,var(--green),var(--blue));-webkit-background-clip:text;background-clip:text}
+.intro p{color:#475569;font-size:18px;line-height:1.65;max-width:560px}.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px}
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px}.screens button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;font:inherit;font-weight:700;cursor:pointer}.screens button:hover,.screens button.on{border-color:var(--green);color:#15803d}
+.back{display:inline-block;margin-top:26px;font-weight:800;color:var(--blue)}
+.phone{width:390px;max-width:100%;height:800px;background:#f8fafc;border:12px solid #0f172a;border-radius:48px;overflow:hidden;position:relative;box-shadow:0 40px 90px rgba(15,32,64,.35);margin:0 auto}
+.screen{position:absolute;inset:0;padding:26px 22px 96px;overflow-y:auto;display:none;background:#f8fafc}.screen.on{display:block}
+.status{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:22px}
+.logo{font-size:34px;font-weight:900;letter-spacing:-.04em}.logo span{color:var(--green)}.mark{width:76px;height:76px;border-radius:24px;background:linear-gradient(135deg,var(--green),var(--blue));display:grid;place-items:center;color:#fff;font-size:36px;font-weight:900;margin-bottom:22px}
+.splash{background:linear-gradient(160deg,#0f2040,#14532d);color:#fff}.splash p{color:#bbf7d0;line-height:1.6;font-size:18px}
+h2{font-size:28px;letter-spacing:-.03em;margin:8px 0}h3{margin:22px 0 12px}.muted{color:var(--muted);line-height:1.55}.small{font-size:13px;color:var(--muted)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(90deg,var(--green),#16a34a);color:#fff;margin-top:14px;box-shadow:0 8px 0 #15803d}.btn:active{transform:translateY(4px);box-shadow:0 4px 0 #15803d}.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}.btn.blue{background:var(--dark);box-shadow:0 8px 0 #020617}
+input{width:100%;padding:15px 16px;border:2px solid var(--line);border-radius:16px;font:inherit;background:#fff;margin:8px 0 14px}label{font-weight:700;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center}.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--blue));color:#fff;display:grid;place-items:center;font-weight:900}
+.goal{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:20px;padding:17px;font:inherit;font-weight:800;cursor:pointer;margin:10px 0}.goal .ic{font-size:28px}.goal.on{border-color:var(--green);background:#f0fdf4}.goal small{display:block;color:var(--muted);font-weight:600;margin-top:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;margin:14px 0}.dark{background:var(--dark);color:#fff;border:0}.dark .small{color:#93c5fd}
+.bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#4ade80);border-radius:99px;transition:width .4s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.streak{font-size:44px;font-weight:900}
+.path{display:grid;justify-items:center;gap:14px;margin:20px 0}.node{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#e2e8f0;color:#94a3b8;border:0;cursor:pointer;box-shadow:0 7px 0 #cbd5e1}.node.done{background:var(--green);color:#fff;box-shadow:0 7px 0 #15803d}.node.now{background:var(--blue);color:#fff;box-shadow:0 7px 0 #1e3a8a;outline:6px solid #dbeafe}.node:nth-child(2){transform:translateX(52px)}.node:nth-child(3){transform:translateX(-20px)}.node:nth-child(4){transform:translateX(58px)}.node:nth-child(5){transform:translateX(-44px)}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:17px;font:inherit;font-weight:800;cursor:pointer;margin:10px 0}.opt.right{border-color:var(--green);background:#f0fdf4;color:#15803d}.opt.wrong{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
+.feedback{border-radius:18px;padding:16px;font-weight:800;display:none;margin-top:14px}.feedback.on{display:block}.feedback.ok{background:#dcfce7;color:#166534}.feedback.no{background:#fee2e2;color:#991b1b}
+.medal{text-align:center}.medal .ic{font-size:44px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center}.cal div{padding:11px 0;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px}.cal .done{background:var(--green);color:#fff;border-color:var(--green)}.cal .today{outline:3px solid var(--blue)}.cal .head{background:none;border:0;color:var(--muted);font-size:12px}
+.nav{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(15,32,64,.97);border-radius:26px;display:flex;justify-content:space-around;padding:12px 6px;z-index:5}.nav button{background:none;border:0;color:#93c5fd;font:inherit;font-size:11px;font-weight:800;cursor:pointer;display:grid;gap:3px;place-items:center}.nav button span{font-size:20px}.nav button.on{color:#fff}
+.toast{position:absolute;left:22px;right:22px;bottom:104px;background:#0f172a;color:#fff;border-radius:16px;padding:15px;font-weight:700;display:none;z-index:6}.toast.on{display:block}
+.switch{width:54px;height:30px;border-radius:99px;background:var(--green);position:relative;flex:0 0 auto}.switch:after{content:'';position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.intro{padding-top:6px}.phone{height:760px}}
+</style></head><body>
+<div class="layout"><div class="intro"><div class="eyebrow">Protótipo interativo · UX/UI</div>
+<h1>Skill<em>Up</em></h1>
+<p>Aplicativo de idiomas e habilidades pessoais com pequenas atividades diárias, desafios, metas personalizadas, pontos e conquistas. Protótipo de alta fidelidade com 12 telas clicáveis — projeto conceitual de estudo de Nicolas Barbosa.</p>
+<div class="chips"><span class="chip">Verde · Azul escuro · Branco</span><span class="chip">12 telas</span><span class="chip">Metas diárias</span><span class="chip">Gamificação</span></div>
+<div class="screens" id="screenList"></div><a class="back" href="index.html">← Voltar ao portfólio</a></div>
+
+<div class="phone">
+<section class="screen splash on" data-name="Splash"><div class="status"><span>9:41</span><span>●●●</span></div><div style="margin-top:96px"><div class="mark">↑</div><div class="logo">Skill<span>Up</span></div><p>Um pouquinho todo dia. Idiomas e habilidades com desafios rápidos, metas e conquistas.</p><button class="btn" onclick="go(1)">Começar minha jornada</button><button class="btn ghost" onclick="go(3)">Já tenho conta</button></div></section>
+
+<section class="screen" data-name="Cadastro e login"><div class="status"><span>9:41</span><span>●●●</span></div><div class="logo">Skill<span>Up</span></div><h2>Crie sua conta</h2><p class="muted">Salve seu progresso e mantenha sua sequência de estudos.</p>
+<label>Nome</label><input value="Nicolas Barbosa"><label>E-mail</label><input value="nicolas@exemplo.com"><label>Senha</label><input type="password" value="12345678">
+<button class="btn" onclick="toast('Conta criada! Vamos montar sua meta.');go(2)">Criar conta grátis</button><button class="btn ghost" onclick="go(2)">Continuar com Google</button></section>
+
+<section class="screen" data-name="Onboarding"><div class="status"><span>9:41</span><span>1 de 3</span></div><h2>Qual é o seu objetivo?</h2><p class="muted">Escolha um ou mais. A gente monta sua trilha a partir daqui.</p><div id="goals"></div>
+<h3>Quanto tempo por dia?</h3><div class="row"><button class="goal" onclick="pickTime(this)">5 min</button><button class="goal on" onclick="pickTime(this)">10 min</button><button class="goal" onclick="pickTime(this)">20 min</button></div>
+<button class="btn" onclick="toast('Objetivos salvos! Sua trilha está pronta.');go(3)">Continuar</button></section>
+
+<section class="screen" data-name="Início"><div class="status"><span>9:41</span><span>🔔</span></div><div class="top"><div><div class="small">Bom dia, Nicolas 👋</div><h2>Bora subir de nível?</h2></div><div class="avatar">N</div></div>
+<div class="card dark"><div class="row"><div><div class="small">Sequência de estudos</div><div class="streak">🔥 12 dias</div></div><div style="text-align:right"><strong style="font-size:26px">1.240</strong><div class="small">pontos</div></div></div>
+<div class="bar"><i id="dailyBar" style="width:70%"></i></div><div class="row"><span class="small">Meta diária: 7 de 10 min</span><strong>70%</strong></div></div>
+<button class="btn" onclick="go(6)">Continuar lição de inglês</button>
+<h3>Desafio do dia</h3><div class="card"><div class="row"><div><strong>🎯 10 palavras novas</strong><div class="small">Complete e ganhe 50 pontos</div></div><strong style="color:#16a34a">6/10</strong></div><div class="bar"><i style="width:60%"></i></div></div>
+<h3>Suas habilidades</h3><div class="card">🇺🇸 <strong>Inglês</strong> · Nível 6<div class="bar"><i style="width:64%"></i></div><div class="small">64% para o nível 7</div></div>
+<div class="card">🎨 <strong>Design</strong> · Nível 4<div class="bar"><i style="width:42%"></i></div><div class="small">42% para o nível 5</div></div></section>
+
+<section class="screen" data-name="Idiomas e habilidades"><div class="status"><span>9:41</span><span>●●●</span></div><h2>O que você quer aprender?</h2><p class="muted">Idiomas e habilidades para a vida e para o trabalho.</p><div id="langs"></div>
+<button class="btn" onclick="toast('Trilha adicionada ao seu plano!');go(5)">Adicionar à minha trilha</button></section>
+
+<section class="screen" data-name="Trilhas"><div class="status"><span>9:41</span><span>🔥 12</span></div><h2>Trilha de Inglês</h2><p class="muted">Unidade 3 · Conversas do dia a dia</p>
+<div class="path"><button class="node done" onclick="toast('Lição concluída. +20 pontos!')">✓</button><button class="node done" onclick="toast('Lição concluída. +20 pontos!')">✓</button><button class="node now" onclick="go(6)">💬</button><button class="node" onclick="toast('Complete a lição atual para desbloquear.')">🔒</button><button class="node" onclick="toast('Complete a lição atual para desbloquear.')">🏆</button></div>
+<div class="card"><strong>Próxima lição: Pedindo comida</strong><div class="small">Vocabulário e frases úteis · 5 min · +20 pontos</div></div>
+<button class="btn" onclick="go(6)">Começar lição</button></section>
+
+<section class="screen" data-name="Lição"><div class="status"><span>9:41</span><span>❤️ 5</span></div><div class="bar"><i style="width:40%"></i></div><div class="small">Lição 3 de 8 · Pedindo comida</div>
+<h2>Como dizer “a conta, por favor”?</h2><div class="card" style="text-align:center;padding:30px"><div style="font-size:52px">🧾</div><div style="font-size:26px;font-weight:900">The check, please</div><div class="small">/ðə tʃek pliz/ · toque para ouvir 🔊</div></div>
+<p class="muted"><strong>Exemplo:</strong> “Excuse me, the check, please.”<br>Em português: “Com licença, a conta, por favor.”</p>
+<div class="card">💡 <strong>Dica:</strong> nos Estados Unidos, “check” é a conta do restaurante. “Bill” também funciona.</div>
+<button class="btn" onclick="go(7)">Praticar agora</button></section>
+
+<section class="screen" data-name="Exercícios"><div class="status"><span>9:41</span><span>❤️ <span id="lives">5</span></span></div><div class="bar"><i id="quizBar" style="width:25%"></i></div><div class="small">Exercício <span id="qNum">1</span> de 4</div>
+<h2 id="qText"></h2><div id="opts"></div><div class="feedback" id="fb"></div>
+<button class="btn" id="nextBtn" style="display:none" onclick="nextQ()">Continuar</button></section>
+
+<section class="screen" data-name="Resultado"><div class="status"><span>9:41</span><span>●●●</span></div><div style="text-align:center;margin-top:36px"><div style="font-size:84px">🎉</div><h2>Lição concluída!</h2><p class="muted">Você mandou muito bem, Nicolas.</p></div>
+<div class="row"><div class="card" style="flex:1;text-align:center"><strong style="font-size:30px;color:#16a34a" id="score">+80</strong><div class="small">pontos ganhos</div></div><div class="card" style="flex:1;text-align:center"><strong style="font-size:30px" id="acc">100%</strong><div class="small">de acertos</div></div></div>
+<div class="card dark"><div class="row"><span>🔥 Sequência</span><strong>13 dias</strong></div><div class="bar"><i style="width:100%"></i></div><div class="small">Meta diária batida! 10 de 10 minutos.</div></div>
+<button class="btn" onclick="go(9)">Ver conquistas</button><button class="btn ghost" onclick="go(3)">Voltar ao início</button></section>
+
+<section class="screen" data-name="Conquistas"><div class="status"><span>9:41</span><span>●●●</span></div><h2>Conquistas</h2><p class="muted">Medalhas e evolução da sua jornada.</p>
+<div class="row"><div class="card medal" style="flex:1"><div class="ic">🔥</div><strong>Em chamas</strong><div class="small">12 dias seguidos</div></div><div class="card medal" style="flex:1"><div class="ic">🎯</div><strong>Na mosca</strong><div class="small">Lição perfeita</div></div></div>
+<div class="row"><div class="card medal" style="flex:1"><div class="ic">📚</div><strong>Leitor</strong><div class="small">50 lições</div></div><div class="card medal" style="flex:1;opacity:.55"><div class="ic">🏆</div><strong>Campeão</strong><div class="small">30 dias seguidos</div></div></div>
+<h3>Evolução por habilidade</h3><div class="card">🇺🇸 Inglês · Nível 6<div class="bar"><i style="width:64%"></i></div>🎨 Design · Nível 4<div class="bar"><i style="width:42%"></i></div>💻 Programação · Nível 2<div class="bar"><i style="width:25%"></i></div></div></section>
+
+<section class="screen" data-name="Calendário"><div class="status"><span>9:41</span><span>●●●</span></div><h2>Calendário de estudos</h2><p class="muted">Dezembro de 2026 · 🔥 12 dias de sequência</p>
+<div class="cal" id="cal"></div>
+<div class="card"><strong>Meta da semana</strong><div class="bar"><i style="width:80%"></i></div><div class="small">4 de 5 dias estudados · faltam 10 minutos hoje</div></div>
+<button class="btn" onclick="go(6)">Estudar agora</button></section>
+
+<section class="screen" data-name="Perfil"><div class="status"><span>9:41</span><span>⚙️</span></div><div style="text-align:center"><div class="avatar" style="width:92px;height:92px;font-size:36px;margin:0 auto">N</div><h2>Nicolas Barbosa</h2><p class="muted">Nível 6 · 1.240 pontos · 🔥 12 dias</p></div>
+<div class="card"><div class="row"><div><strong>Meta diária</strong><div class="small">10 minutos por dia</div></div><strong style="color:#16a34a">Editar</strong></div></div>
+<div class="card"><div class="row"><div><strong>Lembretes de estudo</strong><div class="small">Todos os dias às 19h</div></div><div class="switch"></div></div></div>
+<div class="card"><div class="row"><div><strong>Sons e vibração</strong><div class="small">Feedback das respostas</div></div><div class="switch"></div></div></div>
+<div class="card" onclick="go(9)">🏅 <strong>Minhas conquistas</strong></div><div class="card" onclick="go(10)">📅 <strong>Calendário de estudos</strong></div>
+<button class="btn ghost" onclick="go(0)">Sair da conta</button></section>
+
+<div class="toast" id="toast"></div><nav class="nav" id="nav"></nav>
+</div></div>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+document.getElementById('screenList').innerHTML=screens.map((s,i)=>`<button onclick="go(${i})">${i+1}. ${s.dataset.name}</button>`).join('');
+const navItems=[[3,'⌂','Início'],[5,'◎','Trilha'],[9,'🏅','Conquistas'],[10,'📅','Calendário'],[11,'●','Perfil']];
+function go(i){screens.forEach((s,j)=>s.classList.toggle('on',i===j));screens[i].scrollTop=0;
+document.querySelectorAll('#screenList button').forEach((b,j)=>b.classList.toggle('on',i===j));
+document.getElementById('nav').innerHTML=navItems.map(n=>`<button class="${n[0]===i?'on':''}" onclick="go(${n[0]})"><span>${n[1]}</span>${n[2]}</button>`).join('')}
+go(0);
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800)}
+const goals=[['💼','Trabalho e carreira','Inglês para entrevistas e reuniões'],['✈️','Viagens','Frases úteis para viajar sem medo'],['🎓','Estudos','Preparação para provas e faculdade'],['🧠','Desenvolvimento pessoal','Novos hábitos e habilidades']];
+document.getElementById('goals').innerHTML=goals.map((g,i)=>`<button class="goal ${i===0?'on':''}" onclick="this.classList.toggle('on')"><span class="ic">${g[0]}</span><span>${g[1]}<small>${g[2]}</small></span></button>`).join('');
+function pickTime(el){el.parentElement.querySelectorAll('.goal').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+const langs=[['🇺🇸','Inglês','Do básico à fluência','Nível 6'],['🇪🇸','Espanhol','Para viagens e trabalho','Novo'],['🎨','Design UX/UI','Figma e prototipação','Nível 4'],['💻','Programação','HTML, CSS e JavaScript','Nível 2'],['📈','Marketing','Redes sociais e vendas','Novo']];
+document.getElementById('langs').innerHTML=langs.map((l,i)=>`<button class="goal ${i===0?'on':''}" onclick="this.classList.toggle('on')"><span class="ic">${l[0]}</span><span style="flex:1">${l[1]}<small>${l[2]}</small></span><small>${l[3]}</small></button>`).join('');
+const quiz=[{q:'Como se diz “a conta, por favor”?',o:['The check, please','The table, please','The menu, please'],a:0},
+{q:'O que significa “I would like water”?',o:['Eu quero a conta','Eu gostaria de água','Eu não gosto de água'],a:1},
+{q:'Como pedir o cardápio?',o:['The bill, please','A table for two','The menu, please'],a:2},
+{q:'“Thank you very much” significa:',o:['Muito obrigado','Até logo','Com licença'],a:0}];
+let qi=0,hits=0,answered=false;
+function renderQ(){answered=false;const q=quiz[qi];document.getElementById('qNum').textContent=qi+1;
+document.getElementById('quizBar').style.width=((qi+1)/quiz.length*100)+'%';document.getElementById('qText').textContent=q.q;
+document.getElementById('opts').innerHTML=q.o.map((o,i)=>`<button class="opt" onclick="answer(${i},this)">${o}</button>`).join('');
+document.getElementById('fb').className='feedback';document.getElementById('nextBtn').style.display='none'}
+function answer(i,el){if(answered)return;answered=true;const q=quiz[qi],ok=i===q.a;if(ok)hits++;
+document.querySelectorAll('.opt').forEach((b,j)=>{if(j===q.a)b.classList.add('right')});
+if(!ok){el.classList.add('wrong');const l=document.getElementById('lives');l.textContent=+l.textContent-1}
+const fb=document.getElementById('fb');fb.className='feedback on '+(ok?'ok':'no');
+fb.textContent=ok?'🎉 Correto! +20 pontos. Continue assim!':'💪 Quase! A resposta certa está em verde.';
+document.getElementById('nextBtn').style.display='block';
+document.getElementById('nextBtn').textContent=qi===quiz.length-1?'Ver resultado':'Continuar'}
+function nextQ(){if(qi<quiz.length-1){qi++;renderQ()}else{
+document.getElementById('score').textContent='+'+(hits*20);
+document.getElementById('acc').textContent=Math.round(hits/quiz.length*100)+'%';go(8)}}
+renderQ();
+const cal=document.getElementById('cal');let calHtml=['D','S','T','Q','Q','S','S'].map(d=>`<div class="head">${d}</div>`).join('');
+for(let d=1;d<=31;d++){calHtml+=`<div class="${d<=12?'done':''} ${d===14?'today':''}">${d}</div>`}
+cal.innerHTML=calHtml;
+</script></body></html>
